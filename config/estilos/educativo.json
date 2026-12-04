@@ -1,0 +1,32 @@
+{
+  "nombre": "Educativo",
+  "descripcion": "Explicaciones sobre colchones, descanso y materiales con apoyo gráfico.",
+  "subtitulos": "educativo",
+  "pausa_max": 0.45,
+  "zoom_cortes": true,
+  "zoom_niveles": [
+    1.0,
+    1.1
+  ],
+  "color": {
+    "contraste": 1.04,
+    "saturacion": 1.04,
+    "calidez": 0.0
+  },
+  "musica_volumen": 0.09,
+  "duracion_max": 75,
+  "transiciones": [
+    "corte directo",
+    "barrido suave"
+  ],
+  "placas_permitidas": [
+    "titulo",
+    "caracteristicas",
+    "comparacion",
+    "cta"
+  ],
+  "reglas": [
+    "Cada gráfico explica un concepto",
+    "Comparaciones solo con datos confirmados"
+  ]
+}

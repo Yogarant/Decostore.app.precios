@@ -1,0 +1,37 @@
+# Vocabulario que Whisper debe reconocer (marcas, modelos, lugares, expresiones). Uno por línea.
+# Agregá acá los modelos exactos de colchones y las marcas que venden.
+Deco Store
+DS Collection
+San Martín de los Andes
+Junín de los Andes
+Neuquén
+colchón
+colchones
+sommier
+sommiers
+blanquería
+sábanas
+acolchado
+almohadas
+resortes pocket
+resortes bonell
+espuma de alta densidad
+viscoelástica
+pillow top
+euro pillow
+king size
+queen size
+dos plazas
+plaza y media
+una plaza
+cuotas sin interés
+Ahora 12
+transferencia
+efectivo
+envío gratis
+financiación
+vos
+che
+mirá
+fijate
+bárbaro

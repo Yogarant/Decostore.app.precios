@@ -1,0 +1,29 @@
+{
+  "nombre": "Documental Comercial",
+  "descripcion": "Descarga de camiones, depósitos, entregas, testimonios y recorridos.",
+  "subtitulos": "deco_clasico",
+  "pausa_max": 0.5,
+  "zoom_cortes": false,
+  "zoom_niveles": [
+    1.0
+  ],
+  "color": {
+    "contraste": 1.05,
+    "saturacion": 1.06,
+    "calidez": 0.02
+  },
+  "musica_volumen": 0.18,
+  "duracion_max": 45,
+  "transiciones": [
+    "corte al ritmo de la música"
+  ],
+  "placas_permitidas": [
+    "titulo",
+    "cta"
+  ],
+  "reglas": [
+    "Mostrar actividad real",
+    "Música con ritmo",
+    "Textos cortos tipo titular"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_nota": "Identidad de Deco Store. 'logo' debe apuntar al archivo OFICIAL (PNG con fondo transparente). El sistema nunca dibuja ni modifica el logo. Al cargarlo, registrar su huella con: python -m studio.registrar_logo",
+  "nombre": "Deco Store",
+  "ciudad": "San Martín de los Andes, Neuquén, Argentina",
+  "marca_propia": "DS Collection",
+  "logo": "",
+  "logo_sha256": "",
+  "logo_ancho": 220,
+  "colores": {"amarillo": "#FFD400", "negro": "#111111", "blanco": "#FFFFFF", "dorado": "#C9A24A", "rojo": "#E3262E"},
+  "tipografias": {"titulos": "Inter-Black.otf", "subtitulos": "Inter-Black.otf", "premium": "Inter-SemiBold.otf"},
+  "canales": ["Instagram", "Facebook", "WhatsApp"]
+}

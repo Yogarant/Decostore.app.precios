@@ -1,0 +1,9 @@
+proyectos/*
+!proyectos/README.md
+__pycache__/
+*.pyc
+.venv/
+*.mp4
+*.mov
+*.wav
+!assets/sfx/*.wav

@@ -1,0 +1,33 @@
+{
+  "nombre": "Promocional",
+  "descripcion": "Dinámico, contundente, con énfasis en precios, descuentos y financiación.",
+  "subtitulos": "deco_clasico",
+  "pausa_max": 0.3,
+  "zoom_cortes": true,
+  "zoom_niveles": [
+    1.0,
+    1.14
+  ],
+  "color": {
+    "contraste": 1.07,
+    "saturacion": 1.12,
+    "calidez": 0.0
+  },
+  "musica_volumen": 0.16,
+  "duracion_max": 30,
+  "transiciones": [
+    "corte con zoom",
+    "whoosh corto"
+  ],
+  "placas_permitidas": [
+    "precio",
+    "descuento",
+    "cuotas",
+    "cta",
+    "titulo"
+  ],
+  "reglas": [
+    "El precio o el beneficio aparece en los primeros 3 segundos",
+    "Cierre con llamado a la acción y sucursales"
+  ]
+}

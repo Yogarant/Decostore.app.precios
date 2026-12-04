@@ -1,0 +1,13 @@
+{
+  "_nota": "Reglas editoriales de partida de Deco Store (editables). Meta no publica márgenes oficiales en píxeles para Reels: estos valores son conservadores y coinciden con las guías de terceros más usadas (250-270 px arriba, 340-420 px abajo, ~120-140 px a la derecha). Verificar siempre en la vista previa de la app antes de publicar.",
+  "formatos": {
+    "reels":   {"ancho": 1080, "alto": 1920, "usos": ["Instagram Reels", "Facebook Reels"], "duracion_max": 180,
+                "zona_segura": {"arriba": 250, "abajo": 350, "izquierda": 60, "derecha": 140}},
+    "stories": {"ancho": 1080, "alto": 1920, "usos": ["Instagram Stories", "Facebook Stories"], "duracion_max": 60,
+                "zona_segura": {"arriba": 250, "abajo": 250, "izquierda": 60, "derecha": 60}},
+    "whatsapp":{"ancho": 1080, "alto": 1920, "usos": ["Estados de WhatsApp"], "duracion_max": 60,
+                "zona_segura": {"arriba": 200, "abajo": 250, "izquierda": 60, "derecha": 60}},
+    "feed":    {"ancho": 1080, "alto": 1350, "usos": ["Instagram Feed", "Facebook Feed"], "duracion_max": 600,
+                "zona_segura": {"arriba": 80, "abajo": 120, "izquierda": 60, "derecha": 60}}
+  }
+}
