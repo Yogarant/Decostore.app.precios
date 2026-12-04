@@ -1,4 +1,4 @@
-# Deco Store AI Video Studio — instalador para Windows
+﻿# Deco Store AI Video Studio — instalador para Windows
 # Uso (PowerShell, dentro de la carpeta del proyecto):
 #   Set-ExecutionPolicy -Scope Process Bypass
 #   .\instalar.ps1
@@ -33,5 +33,13 @@ Write-Host "Descargando modelo de transcripción (solo la primera vez, ~480 MB).
 Write-Host "Verificando..."
 ffmpeg -hide_banner -version | Select-Object -First 1
 & .\.venv\Scripts\python.exe -m studio --help | Select-Object -First 3
-Write-Host "Listo. Abrí Claude Code en esta carpeta con:  claude" -ForegroundColor Green
+# acceso directo en el escritorio
+$escritorio = [Environment]::GetFolderPath("Desktop")
+$ws = New-Object -ComObject WScript.Shell
+$acceso = $ws.CreateShortcut("$escritorio\Deco Store Video Studio.lnk")
+$acceso.TargetPath = (Resolve-Path ".\Abrir Video Studio.bat").Path
+$acceso.WorkingDirectory = (Get-Location).Path
+$acceso.Save()
+Write-Host "Listo. Doble clic en 'Deco Store Video Studio' (escritorio) para abrir la interfaz," -ForegroundColor Green
+Write-Host "o abrí Claude Code en esta carpeta con:  claude" -ForegroundColor Green
 Write-Host "(Claude usará .venv\Scripts\python.exe para ejecutar el motor.)"

@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 
 from . import motion
+from .analyze import rostro_en
 from .subtitles import dimensiones, generar_ass, zona_segura
 from .util import ASSETS, FUENTES, RAIZ, W, H, Proyecto, ffmpeg_bin, leer_json, marca, probe, run
 
@@ -85,8 +86,10 @@ def render_master(pr: Proyecto, estabilizar: bool | None = None) -> Path:
         v = f"[b{i}]trim={t['s']}:{t['e']},setpts=PTS-STARTPTS"
         if z > 1.001:
             zw, zh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
-            cx = min(max(rm["cx"] * zw - W / 2, 0), zw - W)
-            cy = min(max(rm["cy"] * zh - H * rm["cy"], 0), zh - H)
+            # seguir el rostro en este tramo (si la persona se movió), si no, posición media
+            r = (rostro_en(pr.original, (t["s"] + t["e"]) / 2) if vertical else None) or rm
+            cx = min(max(r["cx"] * zw - W / 2, 0), zw - W)
+            cy = min(max(r["cy"] * zh - H * r["cy"], 0), zh - H)
             v += f",scale={zw}:{zh}:flags=lanczos,crop={W}:{H}:{cx:.0f}:{cy:.0f}"
         graph.append(v + f",setsar=1[v{i}]")
         d = t["e"] - t["s"]
@@ -113,18 +116,19 @@ def render_master(pr: Proyecto, estabilizar: bool | None = None) -> Path:
     return salida
 
 
-def _pos_placa(pos: str, w: int, h: int, formato: str, sub_y: int) -> tuple[int, int]:
+def _pos_placa(pos: str, w: int, h: int, formato: str, sub_y: int, tope: int | None = None) -> tuple[int, int]:
     fw, fh = dimensiones(formato)
     z = zona_segura(formato)
     cx = (z["izquierda"] + fw - z["derecha"]) / 2
     x = int(cx - w / 2)
+    tope = tope if tope is not None else z["arriba"] + 30
     if pos == "arriba":
-        y = z["arriba"] + 30
+        y = tope
     elif pos == "abajo":
         y = sub_y - 130 - h
     else:
         y = int(fh * 0.40 - h / 2)
-    return max(x, z["izquierda"]), max(int(y), z["arriba"])
+    return max(x, z["izquierda"]), max(int(y), tope)
 
 
 def render_final(pr: Proyecto, formato: str = "reels", plan: dict | None = None, master: Path | None = None,
@@ -171,13 +175,33 @@ def render_final(pr: Proyecto, formato: str = "reels", plan: dict | None = None,
         actual = "vs"
     sub_y = pr.meta.get("estilo_config", {}).get("subtitulo_y") or int(fh - zona_segura(formato)["abajo"] - 260)
 
-    # 4) placas animadas (precios, cuotas, CTA…)
+    # 4) placas animadas (precios, cuotas, CTA…). Si hay logo arriba, las placas empiezan debajo.
+    _m, _lg = marca(), plan.get("logo", {"mostrar": True})
+    _lp = RAIZ / _m["logo"] if _m.get("logo") else None
+    tope = zona_segura(formato)["arriba"] + 30
+    if _lg.get("mostrar", True) and _lp and _lp.is_file() and "arriba" in _lg.get("posicion", "arriba_izquierda"):
+        from PIL import Image as _Img
+        with _Img.open(_lp) as _im:
+            _ancho = int(_lg.get("ancho", _m.get("logo_ancho", 220)))
+            tope = zona_segura(formato)["arriba"] + 10 + int(_im.height * _ancho / _im.width) + 24
     for i, pl in enumerate(plan.get("placas", [])):
         motion.validar_datos(pr, pl)
         zs = zona_segura(formato)
         png, (pw, ph) = motion.render_placa(pl, tema, pr.p("graficos", f"placa_{i+1}_{pl['tipo']}.png"),
                                             ancho_max=fw - zs["izquierda"] - zs["derecha"])
-        x, y = _pos_placa(pl.get("posicion", "centro"), pw, ph, formato, sub_y)
+        # nunca tapar subtítulos ni salir de la zona segura: si no entra, se achica
+        alto_max = (sub_y - 120) - tope
+        if ph > alto_max:
+            from PIL import Image as _Img
+            im = _Img.open(png)
+            pw, ph = int(pw * alto_max / ph), int(alto_max)
+            im.resize((pw, ph), _Img.LANCZOS).save(png)
+        posicion = pl.get("posicion", "auto" if pl["tipo"] == "foto" else "centro")
+        if posicion == "auto":  # lejos de la cara en ese momento
+            r = rostro_en(master, (pl["desde"] + pl["hasta"]) / 2)
+            posicion = "abajo" if (r and r["cy"] < 0.45) else "arriba"
+        x, y = _pos_placa(posicion, pw, ph, formato, sub_y, tope)
+        y = min(y, sub_y - 120 - ph)
         d = pl["hasta"] - pl["desde"]
         entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d:.3f}", "-i", _rel(png, pr.dir)]
         graph.append(f"[{k}:v]format=rgba,fade=t=in:st=0:d=0.18:alpha=1,fade=t=out:st={d-0.2:.3f}:d=0.2:alpha=1,"
@@ -210,6 +234,19 @@ def render_final(pr: Proyecto, formato: str = "reels", plan: dict | None = None,
         graph.append(f"[{k}:v]scale={ancho}:-1,format=rgba,colorchannelmixer=aa={lg.get('opacidad', 0.92)}[lg]")
         graph.append(f"[{actual}][lg]overlay={lx}:{ly}:eof_action=pass[vl]")
         actual, k = "vl", k + 1
+    # 5b) cierre con el logo oficial animado (aparece con fundido y leve acercamiento)
+    cierre = plan.get("cierre_logo", {})
+    if cierre.get("mostrar") and logo_path and logo_path.is_file():
+        dc = float(cierre.get("duracion", 1.8))
+        t0 = max(dur_master - dc, 0)
+        ancho_c = int(cierre.get("ancho", 520))
+        entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{dc:.3f}", "-i", _rel(logo_path, pr.dir)]
+        graph.append(f"[{k}:v]format=rgba,scale={ancho_c}:-1,fade=t=in:st=0:d=0.35:alpha=1,"
+                     f"setpts=PTS-STARTPTS+{t0:.3f}/TB[lc]")
+        graph.append(f"[{actual}]drawbox=x=0:y=0:w=iw:h=ih:color=black@0.55:t=fill:enable='gte(t,{t0:.3f})'[vd]")
+        graph.append(f"[vd][lc]overlay=x=(W-w)/2:y=(H-h)/2+40*pow(max(0\\,1-(t-{t0:.3f})/0.4)\\,2):"
+                     f"eof_action=pass:enable='gte(t,{t0:.3f})'[vlc]")
+        actual, k = "vlc", k + 1
     graph.append(f"[{actual}]format=yuv420p[vout]")
 
     # 6) audio: voz + música con ducking + efectos, normalizado para redes

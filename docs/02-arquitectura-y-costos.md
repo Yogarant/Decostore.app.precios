@@ -32,6 +32,12 @@
 - **MCP / Google Drive**: opcional (Fase 6). La biblioteca puede vivir en `assets/biblioteca/`
   sincronizada con Google Drive para escritorio — sin integración extra.
 
+## Interfaz (Fase 6)
+`studio/app.py` levanta una página local (http://localhost:8765, solo accesible desde tu PC) que
+ejecuta el mismo motor. Los pedidos en lenguaje natural se envían a **Claude Code en modo no
+interactivo** (`claude -p`) con permisos limitados: solo puede leer/editar archivos del proyecto y
+ejecutar el motor `studio`. Usa tu suscripción de Claude; no hay costo extra ni claves API.
+
 ## Costos
 | Componente | Costo | Notas |
 |---|---|---|

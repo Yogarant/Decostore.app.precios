@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deco Store AI Video Studio</title>
+<style>
+  :root { --am:#FFD400; --ne:#111; --gr:#1c1c1c; --g2:#2a2a2a; --tx:#eee; --mu:#9a9a9a; --ok:#3ecf8e; --er:#ff5a5a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Inter, "Segoe UI", Arial, sans-serif; background:var(--ne); color:var(--tx); }
+  header { display:flex; align-items:center; gap:14px; padding:14px 22px; border-bottom:1px solid #222; }
+  header h1 { font-size:20px; margin:0; font-weight:900; }
+  header h1 b { background:var(--am); color:var(--ne); padding:2px 8px; border-radius:6px; }
+  #estado { margin-left:auto; font-size:13px; color:var(--mu); }
+  #estado .vivo { color:var(--am); }
+  main { display:grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 60px); }
+  aside { border-right:1px solid #222; padding:16px; }
+  section.panel { padding:18px 24px 60px; }
+  h2 { font-size:17px; margin:0 0 12px; }
+  h3 { font-size:15px; margin:22px 0 10px; color:var(--am); }
+  .card { background:var(--gr); border:1px solid #262626; border-radius:12px; padding:14px; margin-bottom:12px; }
+  label { display:block; font-size:13px; color:var(--mu); margin:10px 0 4px; }
+  input[type=text], select, textarea { width:100%; background:#0d0d0d; color:var(--tx); border:1px solid #333; border-radius:8px; padding:9px; font:inherit; font-size:14px; }
+  textarea { min-height:120px; resize:vertical; }
+  textarea.mono { font-family: ui-monospace, Consolas, monospace; font-size:13px; min-height:360px; line-height:1.5; }
+  button { background:var(--am); color:var(--ne); border:0; border-radius:8px; padding:9px 14px; font-weight:800; cursor:pointer; font-size:14px; }
+  button.sec { background:var(--g2); color:var(--tx); border:1px solid #3a3a3a; }
+  button:disabled { opacity:.5; cursor:default; }
+  .lista-proy div { padding:9px 10px; border-radius:8px; cursor:pointer; margin-bottom:4px; font-size:14px; }
+  .lista-proy div:hover { background:var(--g2); }
+  .lista-proy div.sel { background:var(--am); color:var(--ne); font-weight:800; }
+  .lista-proy small { display:block; color:inherit; opacity:.7; font-size:11px; }
+  nav.pasos { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+  nav.pasos button { background:var(--g2); color:var(--tx); border:1px solid #333; font-weight:700; font-size:13px; }
+  nav.pasos button.act { background:var(--am); color:var(--ne); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap:14px; }
+  .alt { background:var(--gr); border:2px solid #262626; border-radius:12px; padding:8px; text-align:center; }
+  .alt.elegida { border-color:var(--am); }
+  .alt video, .alt img { width:100%; border-radius:8px; background:#000; aspect-ratio:9/16; object-fit:cover; }
+  .alt p { margin:8px 0; font-size:13px; font-weight:700; }
+  .diag li { margin:4px 0; font-size:14px; }
+  .alerta { color:var(--er); } .aviso { color:var(--am); }
+  iframe { width:100%; height:75vh; border:1px solid #333; border-radius:10px; background:#111; }
+  pre { white-space:pre-wrap; background:#0d0d0d; border:1px solid #2a2a2a; border-radius:8px; padding:10px; font-size:12px; max-height:260px; overflow:auto; }
+  .fila { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .hint { color:var(--mu); font-size:13px; }
+  .descarga a { display:inline-block; margin:4px 6px 4px 0; padding:7px 11px; background:var(--g2); border:1px solid #3a3a3a; border-radius:8px; color:var(--tx); text-decoration:none; font-size:13px; }
+  .descarga a:hover { border-color:var(--am); }
+  .barra { height:6px; background:#222; border-radius:4px; overflow:hidden; margin-top:8px; }
+  .barra i { display:block; height:100%; width:0; background:var(--am); }
+  .vacio { color:var(--mu); padding:30px; text-align:center; border:1px dashed #333; border-radius:12px; }
+  table.qc td { padding:3px 6px; font-size:13px; border-bottom:1px solid #222; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Deco Store <b>AI Video Studio</b></h1>
+  <div id="estado">…</div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h2>Nuevo video</h2>
+      <label>1 · Videos (uno o varios, en orden)</label>
+      <input type="file" id="archivos" accept="video/*" multiple>
+      <div class="barra"><i id="progreso"></i></div>
+      <label>2 · Objetivo comercial</label>
+      <input type="text" id="objetivo" placeholder="Ej.: presentar el colchón DS Collection a 6 cuotas">
+      <label>3 · Estilo</label>
+      <select id="estilo"><option value="auto">Que decida el sistema</option></select>
+      <label>Nombre (opcional)</label>
+      <input type="text" id="nombre" placeholder="promo sommier diciembre">
+      <div style="margin-top:12px"><button id="crear">Subir y empezar</button></div>
+    </div>
+    <h2 style="margin-top:18px">Proyectos</h2>
+    <div class="lista-proy" id="proyectos"></div>
+  </aside>
+  <section class="panel" id="panel">
+    <div class="vacio">Subí un video o elegí un proyecto de la lista.</div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const api = (u, d) => fetch(u, d ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d)} : {}).then(r => r.json());
+let actual = null, paso = 'resumen', datos = null, ocupado = false;
+const PASOS = [['resumen','Resumen'],['transcripcion','1 · Transcripción'],['subtitulos','2 · Subtítulos'],['portadas','3 · Portada'],
+  ['datos','Precios y promos'],['storyboard','4 · Ideas y storyboard'],['cambios','5 · Pedir cambios'],['render','6 · Render y descargas']];
+const esc = s => (s ?? '').toString().replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const arch = (rel, desc) => `/archivo/${encodeURIComponent(actual)}/${rel.split('/').map(encodeURIComponent).join('/')}${desc ? '?descargar=1' : '?t=' + Date.now()}`;
+
+async function cargarEstilos() {
+  const e = await api('/api/estilos');
+  for (const [k, v] of Object.entries(e)) $('#estilo').insertAdjacentHTML('beforeend', `<option value="${k}">${esc(v)}</option>`);
+}
+async function cargarProyectos() {
+  const ps = await api('/api/proyectos');
+  $('#proyectos').innerHTML = ps.map(p => `<div class="${p.id === actual ? 'sel' : ''}" data-id="${esc(p.id)}">${esc(p.nombre)}<small>${esc(p.estilo)} · ${esc(p.estado)}</small></div>`).join('') || '<p class="hint">Todavía no hay proyectos.</p>';
+  document.querySelectorAll('#proyectos div[data-id]').forEach(d => d.onclick = () => abrir(d.dataset.id));
+}
+async function estado() {
+  const e = await api('/api/estado');
+  ocupado = !!e.actual;
+  let t = e.actual ? `<span class="vivo">⏳ ${esc(e.actual.titulo)}…</span>` : (e.ultimo ? `${e.ultimo.ok ? '✅' : '❌'} ${esc(e.ultimo.titulo)}` : 'Listo');
+  if (e.pendientes) t += ` · ${e.pendientes} en espera`;
+  if (!e.claude) t += ' · <span title="Instalá Claude Code para pedir cambios en lenguaje natural">Claude Code no detectado</span>';
+  $('#estado').innerHTML = t;
+  if (window._eraOcupado && !ocupado) { await cargarProyectos(); if (actual) await abrir(actual, true); }
+  window._eraOcupado = ocupado;
+}
+setInterval(estado, 2500);
+
+$('#crear').onclick = async () => {
+  const fs = [...$('#archivos').files];
+  if (!fs.length) return alert('Elegí al menos un video.');
+  $('#crear').disabled = true;
+  const rutas = [];
+  for (let i = 0; i < fs.length; i++) {
+    rutas.push(await new Promise((ok, mal) => {
+      const x = new XMLHttpRequest();
+      x.open('POST', '/api/subir');
+      x.setRequestHeader('X-Nombre', encodeURIComponent(fs[i].name));
+      x.upload.onprogress = ev => $('#progreso').style.width = ((i + ev.loaded / ev.total) / fs.length * 100) + '%';
+      x.onload = () => ok(JSON.parse(x.responseText).ruta); x.onerror = mal; x.send(fs[i]);
+    }));
+  }
+  await api('/api/nuevo', {videos: rutas, objetivo: $('#objetivo').value, estilo: $('#estilo').value, nombre: $('#nombre').value});
+  $('#crear').disabled = false; $('#progreso').style.width = '0';
+  $('#panel').innerHTML = '<div class="vacio">⏳ Analizando, transcribiendo y cortando… El proyecto aparece en la lista cuando termina (1-5 minutos).</div>';
+  estado();
+};
+
+async function abrir(id, mantener) {
+  actual = id; if (!mantener) paso = 'resumen';
+  datos = await api('/api/proyecto/' + encodeURIComponent(id));
+  cargarProyectos(); pintar();
+}
+function accion(a, d = {}) { return api(`/api/proyecto/${encodeURIComponent(actual)}/${a}`, d).then(r => { if (r.mensaje) alert(r.mensaje); if (r.error) alert(r.error); estado(); return r; }); }
+
+function pintar() {
+  const d = datos, m = d.meta, el = m.elecciones || {};
+  let h = `<h2>${esc(m.nombre)} <span class="hint">· ${esc(m.estilo)} · ${esc(m.estado)}</span></h2>
+    <nav class="pasos">${PASOS.map(([k, t]) => `<button class="${k === paso ? 'act' : ''}" data-p="${k}">${t}</button>`).join('')}</nav>`;
+  if (paso === 'resumen') {
+    h += `<div class="card"><b>Objetivo:</b> ${esc(m.objetivo || '(sin indicar)')}<br>
+      ${d.cortes ? `<b>Duración:</b> ${d.cortes.original}s → <b>${d.cortes.final}s</b> después de los cortes` : ''}</div>`;
+    if (d.tecnico) h += `<h3>Diagnóstico de la grabación</h3><ul class="diag">${d.tecnico.map(o => `<li class="${o.nivel}">${esc(o.texto)} → <span class="hint">${esc(o.accion)}</span></li>`).join('') || '<li>Sin problemas detectados ✅</li>'}</ul>`;
+    if (d.cortes && d.cortes.eliminados.length) h += `<h3>Qué se cortó (además de silencios)</h3><ul class="diag">${d.cortes.eliminados.map(e => `<li>${e.s.toFixed(1)}s · ${esc(e.motivo)}: <i>${esc(e.texto)}</i></li>`).join('')}</ul>`;
+    if (d.master) h += `<h3>Master (cortes + color + voz)</h3><div style="max-width:300px"><video controls src="${arch('versiones/' + d.master)}" style="width:100%;border-radius:10px"></video></div>`;
+    if (d.log) h += `<h3>Registro</h3><pre>${esc(d.log)}</pre>`;
+  } else if (paso === 'transcripcion') {
+    h += d.transcripcion ? `<p class="hint">Corregí marcas, modelos, precios y palabras mal escritas. Para sacar una frase del video, dejala vacía. Lo que corrijas se aprende para los próximos videos.</p>
+      <textarea class="mono" id="tx">${esc(d.transcripcion)}</textarea>
+      <div class="fila" style="margin-top:10px"><button id="guardarTx">Guardar y aplicar</button><span class="hint">Recalcula los cortes y el master.</span></div>` : '<div class="vacio">La transcripción todavía no está lista.</div>';
+  } else if (paso === 'subtitulos') {
+    h += `<div class="fila"><button id="genSub">${d.subtitulos.length ? 'Volver a generar' : 'Generar 6 alternativas'}</button><span class="hint">Se generan sobre tu video.</span></div><div class="grid" style="margin-top:14px">` +
+      d.subtitulos.map(s => `<div class="alt ${el.subtitulos === s ? 'elegida' : ''}"><video controls loop muted src="${arch('subtitulos/alternativas/' + s + '.mp4')}"></video><p>${esc(s.replace(/_/g, ' '))}</p><button class="${el.subtitulos === s ? '' : 'sec'}" data-sub="${s}">${el.subtitulos === s ? '✓ Elegido' : 'Elegir'}</button></div>`).join('') + '</div>';
+  } else if (paso === 'portadas') {
+    const tit = d.titulos || [];
+    h += `<p class="hint">Títulos de las 6 portadas (uno por línea; la palabra entre *asteriscos* se resalta). Si los dejás vacíos, pedile ideas a Claude en "Pedir cambios".</p>
+      <textarea id="titulos" style="min-height:150px">${esc(tit.map(t => t.resaltar ? t.titulo.replace(new RegExp('\\b' + t.resaltar.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i'), x => '*' + x + '*') : t.titulo).join('\n'))}</textarea>
+      <div class="fila" style="margin-top:10px"><button id="genPort">${d.portadas.length ? 'Volver a generar' : 'Generar 6 portadas'}</button></div>
+      <div class="grid" style="margin-top:14px">` +
+      d.portadas.map((p, i) => `<div class="alt ${String(el.portada) === String(i + 1) ? 'elegida' : ''}"><img src="${arch('portadas/' + p)}"><p>Portada ${i + 1}</p><button class="${String(el.portada) === String(i + 1) ? '' : 'sec'}" data-port="${i + 1}">${String(el.portada) === String(i + 1) ? '✓ Elegida' : 'Elegir'}</button></div>`).join('') + '</div>';
+  } else if (paso === 'datos') {
+    const dc = d.datos_comerciales || {};
+    const prods = (dc.productos || []).map(p => `${p.nombre || ''} = ${p.precio || ''}`).join('\n');
+    const lin = a => (a || []).map(x => typeof x === 'string' ? x : Object.values(x).join(' ')).join('\n');
+    h += `<p class="hint">El sistema <b>solo</b> muestra precios, cuotas y promociones que cargues acá. Si un dato no está, la placa no se renderiza.</p>
+      <label>Productos y precios (uno por línea: producto = precio)</label><textarea id="dProd" placeholder="Colchón DS Collection 2 plazas = $ 899.999">${esc(prods)}</textarea>
+      <label>Financiación (uno por línea)</label><textarea id="dFin" placeholder="6 cuotas sin interés con tarjetas bancarias">${esc(lin(dc.financiacion))}</textarea>
+      <label>Promociones y condiciones (uno por línea)</label><textarea id="dPro" placeholder="20% OFF pagando en efectivo · válido hasta el 31/12">${esc(lin(dc.promociones))}</textarea>
+      <div style="margin-top:10px"><button id="guardarDatos">Guardar datos</button></div>`;
+  } else if (paso === 'storyboard') {
+    h += `<div class="fila"><button id="ideas">💡 Pedir ideas a Claude</button><button class="sec" id="genSb">Actualizar storyboard</button><button class="sec" id="aprobar">✓ Aprobar storyboard</button></div>
+      <p class="hint">Claude propone placas, B-roll, música y objetivos por escena. Revisá y pedí cambios en "Pedir cambios".</p>` +
+      (d.storyboard ? `<iframe src="${arch('storyboard/storyboard.html')}"></iframe>` : '<div class="vacio">Todavía no hay storyboard.</div>');
+  } else if (paso === 'cambios') {
+    h += `<p class="hint">Escribí lo que querés cambiar, como se lo dirías a un editor. Ej.: "sacá la frase donde me trabo", "poné el precio en la escena 2", "menos zoom", "subtítulos más grandes".</p>
+      <textarea id="pedido" placeholder="¿Qué cambiamos?"></textarea>
+      <div style="margin-top:10px"><button id="enviarPedido">Enviar a Claude</button></div>
+      ${d.pedidos ? `<h3>Pedidos anteriores</h3><pre>${esc(d.pedidos)}</pre>` : ''}`;
+  } else if (paso === 'render') {
+    h += `<div class="card"><b>Formatos</b><div class="fila" style="margin-top:8px">
+      ${[['reels','Reels (IG + FB)'],['stories','Historias (IG + FB)'],['feed','Feed (IG + FB)'],['whatsapp','Estados de WhatsApp']].map(([k, t]) => `<label style="margin:0;color:var(--tx)"><input type="checkbox" class="fmt" value="${k}" checked> ${t}</label>`).join('')}
+      </div><div style="margin-top:12px"><button id="render">🎬 Renderizar con control de calidad</button></div></div>`;
+    for (const e of [...d.entregas].reverse()) {
+      h += `<h3>${esc(e.carpeta.replace('entrega_v', 'Versión '))}</h3><div class="descarga">` +
+        e.archivos.map(a => `<a href="${arch('final/' + e.carpeta + '/' + a, true)}">⬇ ${esc(a)}</a>`).join('') + '</div>';
+      const vid = e.archivos.find(a => a === 'Instagram_Reels.mp4');
+      if (vid) h += `<div style="max-width:300px;margin-top:8px"><video controls src="${arch('final/' + e.carpeta + '/' + vid)}" style="width:100%;border-radius:10px"></video></div>`;
+    }
+    for (const [f, txt] of Object.entries(d.qc || {})) {
+      const res = (txt.match(/Resultado: (.*)\*\*/) || [, ''])[1];
+      const filas = txt.split('\n').filter(l => /^\| (✅|⚠️|❌)/.test(l)).map(l => l.split('|').slice(1, -1).map(c => c.trim()));
+      h += `<h3>Control de calidad · ${esc(f)} · ${esc(res)}</h3><table class="qc">${filas.map(c => `<tr><td>${esc(c[0])}</td><td><b>${esc(c[1])}</b></td><td class="hint">${esc(c[2])}</td></tr>`).join('')}</table>`;
+    }
+  }
+  $('#panel').innerHTML = h;
+  document.querySelectorAll('nav.pasos button').forEach(b => b.onclick = () => { paso = b.dataset.p; pintar(); });
+  const on = (s, f) => { const e = $(s); if (e) e.onclick = f; };
+  on('#guardarTx', () => accion('transcripcion', {texto: $('#tx').value}));
+  on('#genSub', () => accion('subtitulos'));
+  document.querySelectorAll('[data-sub]').forEach(b => b.onclick = async () => { await accion('elegir', {tipo:'subtitulos', valor:b.dataset.sub}); abrir(actual, true); });
+  document.querySelectorAll('[data-port]').forEach(b => b.onclick = async () => { await accion('elegir', {tipo:'portada', valor:b.dataset.port}); abrir(actual, true); });
+  on('#genPort', () => {
+    const lineas = $('#titulos').value.split('\n').map(x => x.trim()).filter(Boolean);
+    const titulos = lineas.map(l => { const m = l.match(/\*([^*]+)\*/); return {titulo: l.replace(/\*/g, ''), resaltar: m ? m[1] : ''}; });
+    accion('portadas', titulos.length ? {titulos} : {});
+  });
+  on('#guardarDatos', async () => {
+    const productos = $('#dProd').value.split('\n').filter(x => x.trim()).map(l => { const [n, p] = l.split('='); return {nombre: (n || '').trim(), precio: (p || '').trim()}; });
+    const lineas = id => $(id).value.split('\n').map(x => x.trim()).filter(Boolean);
+    await accion('datos', {datos: {_nota: 'Cargado por Deco Store desde la interfaz', productos, financiacion: lineas('#dFin'), promociones: lineas('#dPro')}});
+    alert('Datos guardados.');
+  });
+  on('#ideas', () => accion('ideas'));
+  on('#genSb', () => accion('storyboard'));
+  on('#aprobar', () => accion('aprobar'));
+  on('#enviarPedido', async () => { const t = $('#pedido').value.trim(); if (!t) return; await accion('pedido', {texto: t}); $('#pedido').value = ''; abrir(actual, true); });
+  on('#render', () => { const f = [...document.querySelectorAll('.fmt:checked')].map(x => x.value).join(','); if (f) accion('render', {formatos: f}); });
+}
+cargarEstilos(); cargarProyectos(); estado();
+</script>
+</body>
+</html>

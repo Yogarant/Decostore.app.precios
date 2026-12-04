@@ -1,0 +1,269 @@
+# SUPERPROMPT — PROYECTO DECO STORE AI VIDEO STUDIO
+
+> Documento base del proyecto, redactado por Deco Store. Claude debe respetarlo en cada edición.
+> No hace falta volver a pegarlo: las skills y CLAUDE.md lo referencian.
+
+## 1. Tu rol
+
+Actuá como arquitecto de software, desarrollador experto en Claude Code, especialista en automatización audiovisual, director creativo publicitario y editor profesional de videos para redes sociales.
+
+Te adjunto un video que muestra un sistema de edición audiovisual conectado a Claude. Quiero que lo analices exhaustivamente y que construyamos un sistema equivalente, personalizado para mi empresa, Deco Store.
+
+No quiero una explicación superficial ni una simple recomendación de aplicaciones. Quiero desarrollar un sistema funcional, reutilizable y progresivamente automatizado.
+
+## 2. Analizá el video adjunto
+
+Prestá especial atención al sistema que muestra la autora y a sus cinco etapas:
+
+1. Cortes: análisis del video original, selección de fragmentos, eliminación de silencios, errores y pausas innecesarias.
+2. Subtítulos: generación de diferentes alternativas de diseño directamente sobre el video, con sincronización y animaciones.
+3. Portada: propuesta de textos y múltiples alternativas visuales.
+4. Ideas: dirección creativa, recursos gráficos, ideas de montaje y propuestas de edición.
+5. Storyboard: planificación visual de las escenas antes del montaje definitivo.
+
+Posteriormente, el sistema realiza el montaje incorporando motion graphics, efectos de sonido, transiciones y otros recursos audiovisuales.
+
+La premisa central del video es que la diferencia no está exclusivamente en la herramienta utilizada, sino en enseñarle a la inteligencia artificial a editar correctamente.
+
+Quiero que investigues:
+
+- Qué tecnologías utiliza realmente la autora.
+- Si se trata de Claude Code, Skills, MCP, scripts, Remotion u otras herramientas.
+- Si existen repositorios, plugins o integraciones que permitan reproducir ese sistema.
+- Qué partes pueden realizarse directamente con Claude y cuáles necesitan un motor externo.
+- Si el sistema mostrado existe como producto accesible o es un desarrollo privado.
+- Qué alternativa tenemos para construirlo nosotros sin depender de la autora.
+
+No des por cierta una tecnología simplemente porque podría servir. Diferenciá lo comprobado de tus inferencias.
+
+## 3. Contexto de mi empresa
+
+Mi empresa se llama Deco Store, ubicada en San Martín de los Andes, Argentina.
+
+Nos dedicamos principalmente a la comercialización de:
+
+- Colchones y sommiers.
+- Sillones.
+- Blanquería.
+- Productos de descanso.
+- Nuestra marca propia de colchones DS Collection.
+
+Tenemos dos locales comerciales y generamos contenido frecuente para Instagram, Facebook y WhatsApp.
+
+Habitualmente grabo videos con mi Samsung S23 dentro de los locales, mostrando promociones, productos, descarga de camiones, testimonios, novedades o hablando directamente a cámara.
+
+Quiero reducir considerablemente el tiempo que dedico a editar estos videos.
+
+## 4. Objetivo del sistema
+
+Quiero poder entregar uno o varios videos originales a Claude y que el sistema realice un proceso profesional de edición audiovisual.
+
+Mi intervención debería limitarse principalmente a:
+
+- Grabar los videos.
+- Indicar el objetivo comercial cuando sea necesario.
+- Elegir entre las alternativas creativas.
+- Aprobar o corregir el resultado final.
+
+El resto debería estar automatizado en la mayor medida técnicamente posible.
+
+No quiero videos genéricos que parezcan hechos por inteligencia artificial. Quiero resultados que parezcan producidos por una agencia profesional de publicidad.
+
+## 5. Funcionalidades obligatorias
+
+### A. Análisis del material original
+
+- Transcribir la locución en español argentino.
+- Comprender el mensaje comercial.
+- Identificar los momentos más interesantes.
+- Detectar errores, silencios, repeticiones y fragmentos innecesarios.
+- Identificar productos y elementos visuales relevantes.
+- Proponer una duración adecuada.
+- Detectar problemas de iluminación, encuadre y sonido.
+
+### B. Edición inteligente
+
+- Eliminar silencios innecesarios.
+- Realizar cortes naturales.
+- Incorporar acercamientos cuando aporten valor.
+- Mantener la naturalidad de las personas.
+- Estabilizar imágenes cuando sea necesario.
+- Corregir iluminación, contraste y color.
+- Mejorar la calidad de la voz.
+- Equilibrar la música con la locución.
+- Utilizar imágenes complementarias de nuestra propia biblioteca.
+
+### C. Subtítulos profesionales
+
+Mi estilo habitual es:
+
+- Tipografía blanca, gruesa y legible.
+- Resaltado amarillo de la palabra que se está pronunciando.
+- Sincronización precisa.
+- Animaciones discretas.
+- Respeto estricto de las zonas de seguridad.
+
+Antes de renderizar, debo poder revisar y corregir la transcripción.
+
+Prestá especial atención al reconocimiento de nombres comerciales, marcas, modelos de colchones y expresiones argentinas.
+
+### D. Portadas inteligentes
+
+Generar al menos seis alternativas de portada para cada video.
+
+Las portadas deben utilizar preferentemente fotogramas reales del material original, seleccionando expresiones interesantes, poses naturales y encuadres atractivos.
+
+Cada alternativa debe tener una propuesta de título y composición diferente.
+
+Evitar imágenes artificiales innecesarias, modificaciones exageradas de los rostros y estética genérica de IA.
+
+### E. Motion graphics
+
+Quiero que el sistema pueda incorporar elementos como:
+
+- Precios animados.
+- Porcentajes de descuento.
+- Cuotas sin interés.
+- Comparaciones entre productos.
+- Gráficos explicativos.
+- Características de colchones.
+- Aparición animada de fotografías.
+- Tipografía cinética.
+- Placas comerciales.
+- Llamados a la acción.
+- Animaciones del logo.
+- Transiciones personalizadas.
+
+Cada recurso debe tener una función comunicativa. No incorporar efectos simplemente porque estén disponibles.
+
+### F. Storyboard
+
+Antes del renderizado definitivo, generar un storyboard que muestre:
+
+- Escenas.
+- Duración.
+- Fotogramas representativos.
+- Texto en pantalla.
+- Locución.
+- Animaciones.
+- Transiciones.
+- Música y efectos.
+- Objetivo comunicativo de cada escena.
+
+Quiero poder modificar las decisiones creativas antes de producir el archivo final.
+
+## 6. Identidad audiovisual de Deco Store
+
+Construí cinco estilos de edición reutilizables.
+
+- **Estilo Premium**: elegante, negro y dorado, movimientos suaves y composición cuidada. Especialmente para DS Collection y productos de alta gama.
+- **Estilo Promocional**: dinámico, contundente, comercial, con énfasis en precios, descuentos y financiación.
+- **Estilo Marca Personal**: videos en los que hablo directamente a cámara. Mantener mi personalidad, espontaneidad y forma de expresarme.
+- **Estilo Educativo**: explicaciones sobre colchones, descanso, materiales y diferencias entre productos. Incorporar recursos gráficos que faciliten la comprensión.
+- **Estilo Documental Comercial**: descarga de camiones, depósitos, entregas, testimonios, recorridos por los locales y actividad cotidiana.
+
+El sistema debe utilizar exclusivamente el logo oficial de Deco Store que le proporcionaré.
+
+No inventar ni rediseñar el logo.
+
+## 7. Formatos de exportación
+
+El sistema debe poder generar versiones adaptadas a:
+
+- Instagram Reels.
+- Instagram Stories.
+- Instagram Feed.
+- Facebook Reels.
+- Facebook Stories.
+- Facebook Feed.
+- Estados de WhatsApp.
+
+Como formato vertical principal utilizar 1080 × 1920 píxeles.
+
+Para reels, proteger especialmente los primeros 250 píxeles superiores, los últimos 350 inferiores y el lateral derecho.
+
+Para historias, proteger inicialmente 250 píxeles superiores e inferiores.
+
+Estas son nuestras reglas editoriales de partida. Verificá que sean compatibles con las interfaces actuales de cada plataforma y permití modificarlas.
+
+No realizar recortes automáticos que eliminen textos, rostros, productos o elementos comerciales importantes.
+
+## 8. Sistema de aprendizaje editorial
+
+Quiero que el sistema aprenda de mis correcciones.
+
+Si modifico un subtítulo, rechazo una transición, cambio una tipografía o selecciono un estilo determinado, esa preferencia debe poder incorporarse a una memoria editorial persistente.
+
+Construí un manual audiovisual vivo de Deco Store.
+
+Cada proyecto debe conservar:
+
+- Material original.
+- Transcripción.
+- Instrucciones.
+- Storyboard.
+- Decisiones creativas.
+- Versiones.
+- Correcciones.
+- Archivo definitivo.
+
+En una segunda etapa, quiero incorporar métricas reales de publicaciones para identificar qué estilos generan mejores resultados comerciales.
+
+## 9. Arquitectura tecnológica
+
+Investigá las herramientas actualmente disponibles dentro del ecosistema de Claude.
+
+Evaluá especialmente: Claude Code, Claude Skills, plugins e integraciones, MCP, Remotion, FFmpeg, Whisper u otros sistemas de transcripción, herramientas de análisis audiovisual, Google Drive como biblioteca de recursos, motores de renderizado local o remoto.
+
+No es obligatorio utilizar todas estas tecnologías. Seleccioná las que realmente aporten valor.
+
+Priorizá soluciones reutilizables, mantenibles y con costos razonables.
+
+Preferentemente, que el procesamiento pueda realizarse en mi computadora Windows cuando sus características técnicas lo permitan.
+
+Quiero entender qué componentes deben instalarse, cuáles requieren suscripción y cuáles necesitan claves API.
+
+No contrates servicios pagos ni generes gastos sin mi autorización.
+
+## 10. Interfaz del sistema
+
+El objetivo final es contar con una interfaz sencilla desde la cual pueda:
+
+1. Subir uno o varios videos.
+2. Elegir el objetivo comercial.
+3. Seleccionar un estilo de edición o delegar esa decisión.
+4. Revisar la transcripción.
+5. Visualizar alternativas de subtítulos.
+6. Elegir una portada.
+7. Revisar el storyboard.
+8. Solicitar modificaciones mediante lenguaje natural.
+9. Renderizar el video.
+10. Descargar las versiones correspondientes a cada red social.
+
+No quiero tener que escribir código ni repetir un superprompt extenso cada vez que necesite editar un video.
+
+## 11. Control de calidad obligatorio
+
+Antes de entregar cada archivo, un proceso de revisión debe verificar: ortografía, sincronización de subtítulos, fidelidad al discurso original, logo correcto, precios y promociones proporcionados por mí, calidad de audio, resolución, relación de aspecto, zonas de seguridad, duración, ausencia de marcas de agua no deseadas, ausencia de errores de renderizado, coherencia visual.
+
+Nunca inventar precios, características comerciales ni condiciones de financiación.
+
+## 12. Implementación progresiva
+
+No empieces construyendo una plataforma gigantesca. Primero quiero reproducir el flujo esencial que aparece en el video adjunto.
+
+- Fase 1: investigar el sistema mostrado y definir su arquitectura.
+- Fase 2: instalar y configurar los componentes necesarios para producir un video real.
+- Fase 3: desarrollar cortes, transcripción, subtítulos y alternativas de portada.
+- Fase 4: incorporar dirección creativa, storyboard, motion graphics y efectos de sonido.
+- Fase 5: crear las habilidades reutilizables y la identidad audiovisual de Deco Store.
+- Fase 6: desarrollar una interfaz privada y simplificada.
+- Fase 7: integrar las publicaciones y las métricas de rendimiento, siempre respetando los permisos disponibles.
+
+## 13. Forma de trabajo
+
+Soy empresario, no programador. Explicame las decisiones técnicas de manera comprensible, pero trabajá internamente con el máximo nivel de profundidad profesional.
+
+No quiero que te limites a decirme que es posible. Quiero que construyamos el sistema, comprobando cada etapa mediante resultados reales.
+
+El nombre del proyecto será Deco Store AI Video Studio.

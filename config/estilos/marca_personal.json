@@ -6,7 +6,7 @@
   "zoom_cortes": true,
   "zoom_niveles": [
     1.0,
-    1.1
+    1.08
   ],
   "color": {
     "contraste": 1.04,
@@ -14,7 +14,7 @@
     "calidez": 0.02
   },
   "musica_volumen": 0.1,
-  "duracion_max": 60,
+  "duracion_max": 75,
   "transiciones": [
     "corte directo"
   ],
@@ -23,8 +23,14 @@
     "cta"
   ],
   "reglas": [
-    "No cortar risas ni gestos naturales",
-    "Muletillas solo si son excesivas",
-    "Pocos gráficos: la persona es la protagonista"
-  ]
+    "No cortar risas ni gestos naturales: solo se quitan silencios reales",
+    "Muletillas solo si son excesivas o cortan el ritmo",
+    "Acercamiento suave al empezar cada frase y más cerrado en los remates",
+    "Pocos gráficos: la persona es la protagonista; nunca tapar la cara",
+    "Respetar el voseo y las expresiones propias; no 'corregir' el estilo oral"
+  ],
+  "conservar_sonidos": true,
+  "max_sonido": 1.5,
+  "zoom_frases": true,
+  "zoom_remate": 1.16
 }

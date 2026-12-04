@@ -13,7 +13,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import analyze, covers, cuts, memory, qc, render, storyboard, transcribe
+from . import analyze, covers, cuts, entregas, memory, metricas, qc, render, storyboard, transcribe
 from .util import PROYECTOS, Proyecto, estilo, leer_json
 
 PALABRAS_ESTILO = {
@@ -41,7 +41,7 @@ def _pr(ruta: str) -> Proyecto:
 
 def cmd_nuevo(a):
     est = a.estilo if a.estilo != "auto" else elegir_estilo(a.objetivo)
-    pr = Proyecto.crear(Path(a.video), a.objetivo, est, a.nombre)
+    pr = Proyecto.crear([Path(v) for v in a.video], a.objetivo, est, a.nombre)
     cfg = estilo(est)
     sub_pref = memory.preferido("subtitulos", est, cfg.get("subtitulos"))
     cfg["subtitulos"] = sub_pref
@@ -101,8 +101,11 @@ def cmd_render(a):
     plan = leer_json(pr.p("plan.json"))
     if plan is None:
         storyboard.generar(pr); plan = leer_json(pr.p("plan.json"))
-    formatos = a.formatos.split(",") if a.formatos else plan.get("formatos", ["reels"])
-    peor = "ok"
+    if a.formatos == "todos":
+        formatos = ["reels", "stories", "feed", "whatsapp"]
+    else:
+        formatos = a.formatos.split(",") if a.formatos else plan.get("formatos", ["reels"])
+    peor, renders = "ok", {}
     for f in formatos:
         print(f"Render {f}…")
         v = render.render_final(pr, f, plan)
@@ -111,9 +114,15 @@ def cmd_render(a):
         for s, c, d in r["chequeos"]:
             if s != "ok":
                 print(f"     [{s}] {c}: {d}")
+        if r["estado"] != "error":
+            renders[f] = v
         peor = "error" if "error" in (peor, r["estado"]) else ("aviso" if "aviso" in (peor, r["estado"]) else "ok")
     pr.actualizar(estado=f"renderizado ({peor})")
+    if renders:
+        carpeta = entregas.entregar(pr, renders)
+        print(f"Entrega lista: {carpeta}")
     if peor == "error":
+        print("Hay errores de control de calidad: esos formatos NO se entregaron.")
         sys.exit(2)
 
 
@@ -138,11 +147,26 @@ def cmd_preparar(a):
     preparar(_pr(a.proyecto), a.modelo)
 
 
+def cmd_publicado(a):
+    metricas.publicado(_pr(a.proyecto), a.red, a.enlace or "", a.fecha or ""); print("Publicación registrada.")
+
+
+def cmd_resultado(a):
+    metricas.resultado(_pr(a.proyecto), vistas=a.vistas, consultas=a.consultas, ventas=a.ventas)
+    print("Resultado cargado.")
+
+
+def cmd_metricas(a):
+    if a.csv:
+        print(f"Filas asociadas a proyectos: {metricas.importar_csv(Path(a.csv))}")
+    print(metricas.informe().read_text(encoding="utf-8"))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="studio", description="Deco Store AI Video Studio")
     sp = ap.add_subparsers(dest="cmd", required=True)
     p = sp.add_parser("nuevo", help="crear proyecto, analizar, transcribir, cortar y armar master")
-    p.add_argument("video"); p.add_argument("--objetivo", default=""); p.add_argument("--estilo", default="auto")
+    p.add_argument("video", nargs="+", help="uno o varios videos (se unen en orden)"); p.add_argument("--objetivo", default=""); p.add_argument("--estilo", default="auto")
     p.add_argument("--nombre"); p.add_argument("--modelo", default=transcribe.MODELO_DEFECTO)
     p.add_argument("--solo-crear", action="store_true"); p.set_defaults(f=cmd_nuevo)
     p = sp.add_parser("preparar"); p.add_argument("proyecto"); p.add_argument("--modelo", default=transcribe.MODELO_DEFECTO); p.set_defaults(f=cmd_preparar)
@@ -153,13 +177,21 @@ def main(argv=None):
     p.add_argument("--segundos", type=float, default=6.0); p.add_argument("--desde", type=float); p.set_defaults(f=cmd_subtitulos)
     p = sp.add_parser("portadas", help="6 alternativas de portada"); p.add_argument("proyecto"); p.add_argument("--titulos"); p.set_defaults(f=cmd_portadas)
     p = sp.add_parser("storyboard"); p.add_argument("proyecto"); p.add_argument("--regenerar", action="store_true"); p.set_defaults(f=cmd_storyboard)
-    p = sp.add_parser("render", help="render final + control de calidad"); p.add_argument("proyecto"); p.add_argument("--formatos"); p.set_defaults(f=cmd_render)
+    p = sp.add_parser("render", help="render final + control de calidad + entrega por red social"); p.add_argument("proyecto")
+    p.add_argument("--formatos", help="reels,stories,feed,whatsapp o 'todos'"); p.set_defaults(f=cmd_render)
     p = sp.add_parser("qc"); p.add_argument("proyecto"); p.add_argument("video"); p.add_argument("--formato", default="reels"); p.set_defaults(f=cmd_qc)
     p = sp.add_parser("elegir", help="registrar una elección (memoria editorial)"); p.add_argument("proyecto")
     p.add_argument("tipo"); p.add_argument("valor"); p.add_argument("--motivo"); p.set_defaults(f=cmd_elegir)
     p = sp.add_parser("aprender", help="agregar una regla al manual editorial"); p.add_argument("regla")
     p.add_argument("--categoria", default="general"); p.add_argument("--proyecto"); p.set_defaults(f=cmd_aprender)
     p = sp.add_parser("estado"); p.add_argument("proyecto"); p.set_defaults(f=cmd_estado)
+    p = sp.add_parser("publicado", help="registrar dónde se publicó"); p.add_argument("proyecto"); p.add_argument("red")
+    p.add_argument("--enlace"); p.add_argument("--fecha"); p.set_defaults(f=cmd_publicado)
+    p = sp.add_parser("resultado", help="cargar consultas/ventas/vistas a mano"); p.add_argument("proyecto")
+    p.add_argument("--vistas", type=float); p.add_argument("--consultas", type=float); p.add_argument("--ventas", type=float)
+    p.set_defaults(f=cmd_resultado)
+    p = sp.add_parser("metricas", help="importar CSV de Meta Business Suite e informe por estilo"); p.add_argument("--csv")
+    p.set_defaults(f=cmd_metricas)
     a = ap.parse_args(argv)
     a.f(a)
 

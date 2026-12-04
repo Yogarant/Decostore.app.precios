@@ -177,31 +177,63 @@ class Proyecto:
         return self.p("original", self.meta["original"])
 
     @staticmethod
-    def crear(video: Path, objetivo: str = "", estilo: str = "auto", nombre: str | None = None) -> "Proyecto":
-        video = Path(video).resolve()
-        if not video.exists():
-            raise SystemExit(f"No existe el video: {video}")
+    def crear(video, objetivo: str = "", estilo: str = "auto", nombre: str | None = None) -> "Proyecto":
+        """Crea el proyecto. `video` puede ser una ruta o una lista de rutas (se unen en orden)."""
+        videos = [Path(v).resolve() for v in (video if isinstance(video, (list, tuple)) else [video])]
+        for v in videos:
+            if not v.exists():
+                raise SystemExit(f"No existe el video: {v}")
         fecha = _dt.date.today().isoformat()
-        base = PROYECTOS / f"{fecha}_{slug(nombre or video.stem)}"
+        base = PROYECTOS / f"{fecha}_{slug(nombre or videos[0].stem)}"
         carpeta, i = base, 2
         while carpeta.exists():
             carpeta = Path(f"{base}-{i}")
             i += 1
         for sub in ["original", "analisis", "subtitulos", "portadas", "storyboard", "versiones", "final", "qc"]:
             (carpeta / sub).mkdir(parents=True, exist_ok=True)
-        destino = carpeta / "original" / video.name
-        shutil.copy2(video, destino)
+        copias = []
+        for v in videos:
+            destino = carpeta / "original" / v.name
+            shutil.copy2(v, destino)
+            copias.append(destino)
+        principal = copias[0].name
+        if len(copias) > 1:
+            principal = unir_videos(copias, carpeta / "original" / "combinado.mp4").name
         escribir_json(carpeta / "proyecto.json", {
-            "nombre": nombre or video.stem, "creado": ahora(), "actualizado": ahora(),
-            "original": video.name, "objetivo": objetivo, "estilo": estilo,
-            "estado": "creado", "version": 0,
+            "nombre": nombre or videos[0].stem, "creado": ahora(), "actualizado": ahora(),
+            "original": principal, "originales": [c.name for c in copias], "objetivo": objetivo,
+            "estilo": estilo, "estado": "creado", "version": 0,
         })
         # datos comerciales SOLO los que provee Deco Store (precios, cuotas, promos)
         escribir_json(carpeta / "datos_comerciales.json", {
             "_nota": "Completar SOLO con datos confirmados por Deco Store. El sistema nunca inventa precios.",
             "productos": [], "promociones": [], "financiacion": []})
         (carpeta / "decisiones.md").write_text(
-            f"# Bitácora del proyecto {nombre or video.stem}\n\n", encoding="utf-8")
+            f"# Bitácora del proyecto {nombre or videos[0].stem}\n\n", encoding="utf-8")
+        (carpeta / "instrucciones.md").write_text(
+            f"# Instrucciones del proyecto\n\n- Objetivo comercial: {objetivo or '(sin indicar)'}\n"
+            f"- Estilo pedido: {estilo}\n- Videos: {', '.join(c.name for c in copias)}\n", encoding="utf-8")
         pr = Proyecto(carpeta)
-        pr.registrar("Proyecto creado", f"objetivo='{objetivo}', estilo='{estilo}'")
+        pr.registrar("Proyecto creado", f"objetivo='{objetivo}', estilo='{estilo}', videos={len(copias)}")
         return pr
+
+
+def unir_videos(videos: list[Path], salida: Path) -> Path:
+    """Une varios clips en orden (misma orientación que el primero, sin recortar contenido)."""
+    info = probe(videos[0])
+    w, h = info.get("ancho", 1080), info.get("alto", 1920)
+    args, filtros = [], []
+    for i, v in enumerate(videos):
+        args += ["-i", str(v)]
+        tiene_audio = probe(v).get("tiene_audio")
+        filtros.append(f"[{i}:v]scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,"
+                       f"setsar=1,fps=30,format=yuv420p[v{i}]")
+        if tiene_audio:
+            filtros.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo[a{i}]")
+        else:
+            d = probe(v)["duracion"]
+            filtros.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{d:.3f}[a{i}]")
+    filtros.append("".join(f"[v{i}][a{i}]" for i in range(len(videos))) + f"concat=n={len(videos)}:v=1:a=1[v][a]")
+    run([ffmpeg_bin(), "-y", "-v", "error", *args, "-filter_complex", ";".join(filtros), "-map", "[v]", "-map", "[a]",
+         "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-c:a", "aac", "-b:a", "256k", str(salida)])
+    return salida

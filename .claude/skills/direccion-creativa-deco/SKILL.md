@@ -24,6 +24,9 @@ Tiempos en segundos del video EDITADO. Tipos de placa (ver `studio/motion.py`):
 - `caracteristicas` {titulo, items[]} · `comparacion` {a:{nombre,items}, b:{nombre,items}}
   → características solo si el usuario las dijo o están en datos_comerciales.
 - `cta` {texto, sub?}
+- `foto` {archivo (assets/biblioteca/…), epigrafe?, ancho?, giro?} — aparición animada de una foto propia;
+  sin `posicion` se ubica sola lejos de la cara.
+Cierre con logo oficial animado: `"cierre_logo": {"mostrar": true, "duracion": 1.8}` (solo si hay logo registrado).
 Campos comunes: `desde`, `hasta`, `posicion` (arriba|centro|abajo), `funcion` (obligatorio), `sfx` (whoosh|pop).
 B-roll: `{"archivo": "assets/biblioteca/...", "desde", "hasta", "funcion"}` (foto o video; la voz sigue).
 Música: `{"archivo": "assets/musica/...", "volumen": 0.12-0.18}` (ducking automático). Usar solo
@@ -33,7 +36,8 @@ Completá en cada escena: `objetivo`, `transicion`, `animaciones`, `texto_pantal
 ## 3. Criterios por estilo
 - **Premium** (DS Collection): pocas placas, `premium_dorado`, sin sfx estridentes, ritmo pausado.
 - **Promocional**: precio/beneficio en los primeros 3 s, cuotas visibles, CTA final, sfx corto.
-- **Marca personal**: la persona manda; máximo 1-2 títulos; nada que tape la cara.
+- **Marca personal**: la persona manda; máximo 1-2 títulos + CTA; nada que tape la cara; sin música
+  o muy baja (0.08-0.10); sfx solo si subraya un remate.
 - **Educativo**: una idea por placa; `caracteristicas`/`comparacion` para explicar.
 - **Documental**: B-roll real (camiones, depósito, entregas), música con ritmo, títulos cortos.
 

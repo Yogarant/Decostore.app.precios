@@ -169,6 +169,24 @@ def render_placa(placa: dict, tema_nombre: str, salida: Path, ancho_max: int = 8
             d.text((x0 + (w // 2 - 10) / 2, 100), lado["nombre"].upper(), font=_f(neg, 44), fill=tx, anchor="mm")
             for i, it in enumerate(lado.get("items", [])):
                 d.text((x0 + 30, 160 + i * 74), "• " + it, font=_f(xb, 36), fill=tx)
+    elif tipo == "foto":  # foto de la biblioteca propia como tarjeta (producto, local, cliente)
+        from .util import RAIZ
+        ruta = Path(placa["archivo"])
+        ruta = ruta if ruta.is_absolute() else RAIZ / ruta
+        foto = Image.open(ruta).convert("RGBA")
+        w = int(placa.get("ancho", 620))
+        foto = foto.resize((w, int(foto.height * w / foto.width)), Image.LANCZOS)
+        borde = 14
+        img = _lienzo(w + 2 * borde, foto.height + 2 * borde + (70 if placa.get("epigrafe") else 0))
+        d = ImageDraw.Draw(img)
+        _caja(d, (40, 40, 40 + w + 2 * borde, img.height - 40), (255, 255, 255, 255), 22)
+        mascara = Image.new("L", foto.size, 0)
+        ImageDraw.Draw(mascara).rounded_rectangle((0, 0, *foto.size), radius=14, fill=255)
+        img.paste(foto, (40 + borde, 40 + borde), mascara)
+        if placa.get("epigrafe"):
+            d.text((40 + borde + w / 2, 40 + borde + foto.height + 36), placa["epigrafe"].upper(),
+                   font=_f(xb, 38), fill=(17, 17, 17, 255), anchor="mm")
+        img = img.rotate(placa.get("giro", -2), expand=True, resample=Image.BICUBIC)
     else:
         raise ValueError(f"Tipo de placa desconocido: {tipo}")
     img = _sombra(img)

@@ -28,5 +28,8 @@
   "reglas": [
     "Cada gráfico explica un concepto",
     "Comparaciones solo con datos confirmados"
-  ]
+  ],
+  "zoom_frases": true,
+  "zoom_remate": 1.14,
+  "conservar_sonidos": true
 }

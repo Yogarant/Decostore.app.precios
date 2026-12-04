@@ -4,6 +4,8 @@ Sistema de edición audiovisual para Deco Store (San Martín de los Andes). El u
 la empresa, no programa: hablale en español rioplatense, explicá decisiones en lenguaje simple y
 mostrá resultados (imágenes/videos) en lugar de código.
 
+- Requisitos completos del dueño: `docs/00-superprompt.md` (no hace falta que lo repita).
+- Interfaz sin código: `Abrir Video Studio.bat` → `python -m studio.app` (http://localhost:8765).
 - Para editar videos usá la skill **editar-video-deco** (y **direccion-creativa-deco** para ideas,
   placas y storyboard).
 - Motor: `python -m studio <comando>` (ver `studio/__main__.py`). FFmpeg + faster-whisper + OpenCV + Pillow.

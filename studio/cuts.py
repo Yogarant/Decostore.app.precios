@@ -7,6 +7,7 @@ Cada eliminación queda registrada con su motivo para que Deco Store la pueda re
 from __future__ import annotations
 
 import difflib
+import re
 
 from .transcribe import palabras_planas
 from .util import Proyecto, escribir_json, leer_json, normalizar
@@ -85,20 +86,58 @@ def generar(pr: Proyecto, pausa_max: float | None = None, margen_in: float = 0.0
                 s = tramos[-1]["e"]
             tramos.append({"s": s, "e": e, "segs": {p["seg"]}})
 
+    # Naturalidad (marca personal): una pausa que NO es silencio (risa, gesto sonoro, respiración
+    # expresiva) se conserva si es corta. Solo se corta lo que realmente es silencio.
+    if est.get("conservar_sonidos", False) and sil:
+        max_sonido = est.get("max_sonido", 1.5)
+        fusionados = [tramos[0]] if tramos else []
+        for t in tramos[1:]:
+            a, b = fusionados[-1]["e"], t["s"]
+            hueco = b - a
+            silencio = sum(max(0.0, min(b, y) - max(a, x)) for x, y in sil)
+            if 0 < hueco <= max_sonido and silencio < 0.5 * hueco:
+                fusionados[-1]["e"] = t["e"]
+                fusionados[-1]["segs"] |= t["segs"]
+            else:
+                fusionados.append(t)
+        tramos = fusionados
+
     # pausas recortadas
     for a, b in zip(tramos, tramos[1:]):
         if b["s"] - a["e"] > 0.05:
             eliminados.append({"s": round(a["e"], 3), "e": round(b["s"], 3), "motivo": "silencio", "texto": ""})
 
-    # zoom alternado en cortes dentro de una misma toma: disimula el "salto" (jump cut)
+    # Acercamientos con función: (1) en cada corte, para disimular el salto (jump cut);
+    # (2) opcionalmente al empezar cada frase nueva; (3) más cerrado en los remates (¡…! / ¿…?).
     zoom_on = est.get("zoom_cortes", True)
     niveles = est.get("zoom_niveles", [1.0, 1.12])
+    zoom_remate = est.get("zoom_remate")
+    textos_seg = {s["id"]: s["texto"] for s in segs}
+    piezas = []
+    for t in tramos:
+        corte_previo = bool(piezas) and t["s"] - piezas[-1]["e"] > 0.05
+        if est.get("zoom_frases") and len(t["segs"]) > 1:
+            ps = [p for p in conservadas if t["s"] <= p["s"] < t["e"]]
+            inicio, seg_actual = t["s"], ps[0]["seg"] if ps else None
+            for a, b in zip(ps, ps[1:]):
+                if b["seg"] != a["seg"]:
+                    medio = (a["e"] + b["s"]) / 2
+                    if medio - inicio >= 1.2:
+                        piezas.append({"s": inicio, "e": medio, "segs": {seg_actual}, "salto": corte_previo})
+                        inicio, corte_previo = medio, True
+                    seg_actual = b["seg"]
+            piezas.append({"s": inicio, "e": t["e"], "segs": t["segs"], "salto": corte_previo})
+        else:
+            piezas.append({**t, "salto": corte_previo})
     out, z = [], 0
-    for i, t in enumerate(tramos):
-        if i > 0 and zoom_on and t["s"] - tramos[i - 1]["e"] > 0.05:
+    for t in piezas:
+        if zoom_on and t["salto"]:
             z = (z + 1) % len(niveles)
-        out.append({"s": round(t["s"], 3), "e": round(t["e"], 3), "segs": sorted(t["segs"]),
-                    "zoom": niveles[z] if zoom_on else 1.0})
+        nivel = niveles[z] if zoom_on else 1.0
+        if zoom_on and zoom_remate and t["e"] - t["s"] < 4 and any(
+                re.search(r"[!?¡¿]", textos_seg.get(sid, "")) for sid in t["segs"]):
+            nivel = zoom_remate
+        out.append({"s": round(t["s"], 3), "e": round(t["e"], 3), "segs": sorted(t["segs"]), "zoom": nivel})
 
     total = sum(t["e"] - t["s"] for t in out)
     data = {"pausa_max": pausa_max, "duracion_original": round(dur or 0, 2),

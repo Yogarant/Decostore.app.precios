@@ -29,5 +29,8 @@
   "reglas": [
     "El precio o el beneficio aparece en los primeros 3 segundos",
     "Cierre con llamado a la acción y sucursales"
-  ]
+  ],
+  "zoom_frases": true,
+  "zoom_remate": 1.2,
+  "conservar_sonidos": false
 }

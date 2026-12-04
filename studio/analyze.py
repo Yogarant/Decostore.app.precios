@@ -152,3 +152,21 @@ def analizar(pr: Proyecto) -> dict:
     escribir_json(pr.p("analisis", "tecnico.json"), data)
     pr.registrar("Análisis técnico", "; ".join(o["texto"] for o in data["diagnostico"]) or "sin problemas")
     return data
+
+
+def rostro_en(video: Path, t: float) -> dict | None:
+    """Posición relativa del rostro principal en el instante t (para centrar zooms y recortes)."""
+    import cv2
+    cap = cv2.VideoCapture(str(video))
+    cap.set(cv2.CAP_PROP_POS_MSEC, max(t, 0) * 1000)
+    ok, fr = cap.read()
+    cap.release()
+    if not ok:
+        return None
+    h, w = fr.shape[:2]
+    chico = cv2.resize(fr, (360, int(h * 360 / w)))
+    caras = detectar_rostros(chico)
+    if not caras:
+        return None
+    x, y, cw, ch = max(caras, key=lambda c: c[2] * c[3])
+    return {"cx": (x + cw / 2) / chico.shape[1], "cy": (y + ch / 2) / chico.shape[0]}

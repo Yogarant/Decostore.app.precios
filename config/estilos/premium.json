@@ -30,5 +30,8 @@
     "Pocas palabras en pantalla",
     "Nunca más de un efecto por escena",
     "Ritmo pausado"
-  ]
+  ],
+  "zoom_frases": false,
+  "zoom_remate": null,
+  "conservar_sonidos": true
 }
