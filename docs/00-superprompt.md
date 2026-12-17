@@ -54,6 +54,18 @@ Habitualmente grabo videos con mi Samsung S23 dentro de los locales, mostrando p
 
 Quiero reducir considerablemente el tiempo que dedico a editar estos videos.
 
+### POSICIONAMIENTO: DECO STORE ES GRANDE (Gabriel, 17/12/2026)
+
+Esta idea tiene que impregnar CADA publicación (video, placa, carrusel, texto):
+
+- DECO STORE no es un bolichito de San Martín de los Andes. Es una empresa grande con presencia nacional.
+- Tenemos centros de distribución; el de San Martín de los Andes distribuye a toda la Patagonia. Recibimos camiones completos de mercadería.
+- Tenemos marca propia (DS Collection Colchones), somos fabricantes e importadores, y nos conocen en el rubro: colegas y competidores de San Martín, Neuquén y Buenos Aires. Las fábricas quieren trabajar con nosotros.
+- El problema: "nadie es profeta en su tierra". En San Martín a veces nos meten en la misma bolsa que "los comercios de acá que son caros", y la gente compra por Mercado Libre sin saber que tiene un gran distribuidor nacional en su pueblo.
+- La lógica que tiene que quedar: si traemos camionadas es porque vendemos; y vendemos porque tenemos buenos precios, buena calidad y somos confiables.
+- Lo que tenemos y Mercado Libre no: venís, probás, comprás con grandes financiaciones, garantía en el lugar de hasta 10 años (no un mes), ponemos la cara y no hay que llamar a un 0800.
+- Tono: orgullo y grandeza, sin pelearnos ni nombrar a otros comercios. Nunca inventar precios ni condiciones: solo `datos_comerciales.json`.
+
 ## 4. Objetivo del sistema
 
 Quiero poder entregar uno o varios videos originales a Claude y que el sistema realice un proceso profesional de edición audiovisual.

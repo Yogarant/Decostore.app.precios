@@ -19,6 +19,9 @@ correcciones de Deco Store (comando `aprender`) y puede editarse a mano.
 - 0 a 2 s: solo placa + música/ambiente, SIN voz (el celular tarda ~2 s en hacer sonar el video).
 - El gancho es una incógnita que el video resuelve después; proponer 6 opciones.
 
+## Mensaje de marca (obligatorio, Gabriel 17/12/2026)
+- Cada pieza tiene que dejar claro que DECO STORE es grande: distribuidor nacional, centro de distribución para toda la Patagonia, marca propia DS Collection, fabricante e importador. No un bolichito. Detalle en docs/00-superprompt.md (sección 3).
+
 ## Ritmo y cortes
 - Quitar silencios largos, muletillas y tomas repetidas (se conserva la última toma).
 - No cortar risas ni gestos naturales en videos de Marca Personal.
