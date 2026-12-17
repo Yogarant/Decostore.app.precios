@@ -107,6 +107,14 @@ Antes de renderizar, debo poder revisar y corregir la transcripción.
 
 Prestá especial atención al reconocimiento de nombres comerciales, marcas, modelos de colchones y expresiones argentinas.
 
+
+### REGLAS OBLIGATORIAS DEL ARRANQUE (Gabriel, 17/12/2026)
+
+1. **La placa de texto está a la primera vista.** El cuadro 0 del video ya muestra la placa completa (sin animación de entrada), porque ese primer cuadro es la portada en WhatsApp, Instagram y Facebook. La placa queda quieta varios segundos (3 a 4 s) para que se lea.
+2. **Los primeros 2 segundos no tienen locución.** El celular tarda 1,5 a 2 s en hacer sonar el video desde que la persona toca play, así que cualquier frase dicha en ese tiempo se pierde. El video arranca con placa + música (o ambiente) y la persona empieza a hablar recién a los 2 s.
+3. **El gancho es una incógnita, no una descripción.** La placa plantea una pregunta o un misterio que el video resuelve después (nunca contar la respuesta en la placa). Siempre proponer 6 opciones de gancho para elegir.
+4. Nunca una placa que sugiera "caro" o precio si no corresponde.
+
 ### D. Portadas inteligentes
 
 Generar al menos seis alternativas de portada para cada video.

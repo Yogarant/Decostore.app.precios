@@ -14,6 +14,11 @@ correcciones de Deco Store (comando `aprender`) y puede editarse a mano.
 - Blanco, tipografía gruesa (Inter Black), palabra pronunciada en amarillo #FFD400.
 - 2-3 palabras por bloque, animación de entrada discreta, siempre dentro de la zona segura.
 
+## Arranque del video (obligatorio, Gabriel 17/12/2026)
+- Placa de texto completa desde el cuadro 0 (es la portada), quieta 3-4 s.
+- 0 a 2 s: solo placa + música/ambiente, SIN voz (el celular tarda ~2 s en hacer sonar el video).
+- El gancho es una incógnita que el video resuelve después; proponer 6 opciones.
+
 ## Ritmo y cortes
 - Quitar silencios largos, muletillas y tomas repetidas (se conserva la última toma).
 - No cortar risas ni gestos naturales en videos de Marca Personal.
