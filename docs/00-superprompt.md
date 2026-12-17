@@ -54,34 +54,27 @@ Habitualmente grabo videos con mi Samsung S23 dentro de los locales, mostrando p
 
 Quiero reducir considerablemente el tiempo que dedico a editar estos videos.
 
-### POSICIONAMIENTO: DECO STORE ES GRANDE (Gabriel, 17/12/2026)
+### APÉNDICE: LA IMPRONTA DE CADENA (Gabriel, 17/12/2026)
 
-Esta idea tiene que impregnar CADA publicación (video, placa, carrusel, texto):
+Usar cuando sume o cuando Gabriel lo pida: uno o dos toques por pieza, nunca textual.
 
-- DECO STORE no es un bolichito de San Martín de los Andes. Es una empresa grande con presencia nacional.
-- Tenemos centros de distribución; el de San Martín de los Andes distribuye a toda la Patagonia. Recibimos camiones completos de mercadería.
-- Tenemos marca propia (DS Collection Colchones), somos fabricantes e importadores, y nos conocen en el rubro: colegas y competidores de San Martín, Neuquén y Buenos Aires. Las fábricas quieren trabajar con nosotros.
-- El problema: "nadie es profeta en su tierra". En San Martín a veces nos meten en la misma bolsa que "los comercios de acá que son caros", y la gente compra por Mercado Libre sin saber que tiene un gran distribuidor nacional en su pueblo.
-- La lógica que tiene que quedar: si traemos camionadas es porque vendemos; y vendemos porque tenemos buenos precios, buena calidad y somos confiables.
-- Lo que tenemos y Mercado Libre no: venís, probás, comprás con grandes financiaciones, garantía en el lugar de hasta 10 años (no un mes), ponemos la cara y no hay que llamar a un 0800.
-- Tono: orgullo y grandeza, sin pelearnos ni nombrar a otros comercios. Nunca inventar precios ni condiciones: solo `datos_comerciales.json`.
+**Qué saber (interno):**
+- DECO STORE es una cadena con centros de distribución en el país; el de San Martín de los Andes abastece a toda la Patagonia.
+- Mismo precio en todas las sucursales.
+- Marca propia DS Collection Colchones; fabricante e importador.
+- Potencia en colchones: primero en la Patagonia y top 3-4 del país para King Coil (Limansky).
+- Otras ciudades piden que abra sucursal.
+- En San Martín la confunden con el comercio chico local (sin volumen no hay precio); DECO STORE tiene volumen.
 
-## 4. Objetivo del sistema
+**Cómo transmitirlo sin decirlo (darlo por hecho, nunca discutirlo):**
+1. Hablar como cadena: "nuestra sucursal de San Martín de los Andes", "nuestro centro de distribución Patagonia", "en todas nuestras sucursales".
+2. Mostrar escala de fondo: depósito, camiones, pallets, equipo.
+3. Dejar caer datos como obvios: mismo precio en todas las sucursales, hasta 10 años de garantía, marca propia, distribuimos a toda la Patagonia.
+4. Prueba social de afuera: clientes y envíos a otras provincias, fábricas que nos eligen.
+5. Seguridad de marca grande: placa final y logo siempre iguales, tono tranquilo.
+6. Tranquilidad de comprar acá: venís, probás, te financiamos, y si algo falla acá estamos.
 
-Quiero poder entregar uno o varios videos originales a Claude y que el sistema realice un proceso profesional de edición audiovisual.
-
-Mi intervención debería limitarse principalmente a:
-
-- Grabar los videos.
-- Indicar el objetivo comercial cuando sea necesario.
-- Elegir entre las alternativas creativas.
-- Aprobar o corregir el resultado final.
-
-El resto debería estar automatizado en la mayor medida técnicamente posible.
-
-No quiero videos genéricos que parezcan hechos por inteligencia artificial. Quiero resultados que parezcan producidos por una agencia profesional de publicidad.
-
-## 5. Funcionalidades obligatorias
+**Nunca:** nombrar plataformas ni competidores, decir "no somos un bolichito", ponerse a la defensiva, ni mostrar rankings o números internos sin el OK de Gabriel. Precios y condiciones solo de `datos_comerciales.json`.
 
 ### A. Análisis del material original
 
