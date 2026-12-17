@@ -76,6 +76,23 @@ Usar cuando sume o cuando Gabriel lo pida: uno o dos toques por pieza, nunca tex
 
 **Nunca:** nombrar plataformas ni competidores, decir "no somos un bolichito", ponerse a la defensiva, ni mostrar rankings o números internos sin el OK de Gabriel. Precios y condiciones solo de `datos_comerciales.json`.
 
+## 4. Objetivo del sistema
+
+Quiero poder entregar uno o varios videos originales a Claude y que el sistema realice un proceso profesional de edición audiovisual.
+
+Mi intervención debería limitarse principalmente a:
+
+- Grabar los videos.
+- Indicar el objetivo comercial cuando sea necesario.
+- Elegir entre las alternativas creativas.
+- Aprobar o corregir el resultado final.
+
+El resto debería estar automatizado en la mayor medida técnicamente posible.
+
+No quiero videos genéricos que parezcan hechos por inteligencia artificial. Quiero resultados que parezcan producidos por una agencia profesional de publicidad.
+
+## 5. Funcionalidades obligatorias
+
 ### A. Análisis del material original
 
 - Transcribir la locución en español argentino.
