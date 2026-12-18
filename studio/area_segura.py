@@ -1,4 +1,4 @@
-"""Área de seguridad de Facebook + Instagram (TikTok como versión aparte) — pedido de Gabriel, 18/12/2026.
+"""Área de seguridad de Facebook + Instagram: margen mínimo para textos y zona protegida para logo y gancho (TikTok aparte) — pedido de Gabriel, 18/12/2026.
 
 - `plantillas()` dibuja las plantillas transparentes de assets/plantillas/ (para superponer y chequear a ojo).
 - `chequear(imagen_o_video, formato)` superpone la plantilla sobre una portada o un cuadro de video y
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .subtitles import dimensiones, zona_segura
+from .subtitles import dimensiones, zona_logo, zona_segura
 from .util import RAIZ, ffmpeg_bin
 
 PLANTILLAS = RAIZ / "assets" / "plantillas"
@@ -29,9 +29,10 @@ def _fuente(tam: int):
 
 
 def capa(formato: str = "reels") -> Image.Image:
-    """Capa RGBA: rojo semitransparente = zona prohibida para texto/logo; marco verde = área segura."""
+    """Capa RGBA: rojo = lo que tapa la app (ningún texto); marco verde = textos y subtítulos;
+    marco amarillo = logo y gancho/portada (no se cortan en el feed ni en la grilla del perfil)."""
     fw, fh = dimensiones(formato)
-    z = zona_segura(formato)
+    z, zl = zona_segura(formato), zona_logo(formato)
     x0, y0, x1, y1 = z["izquierda"], z["arriba"], fw - z["derecha"], fh - z["abajo"]
     im = Image.new("RGBA", (fw, fh), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -41,10 +42,12 @@ def capa(formato: str = "reels") -> Image.Image:
     d.rectangle([0, y0, x0, y1], fill=rojo)
     d.rectangle([x1, y0, fw, y1], fill=rojo)
     d.rectangle([x0, y0, x1, y1], outline=(40, 220, 90, 255), width=6)
-    f = _fuente(34 if fh > 1500 else 28)
-    d.text((fw / 2, y0 / 2), f"NO TEXTO NI LOGO ({y0} px)", font=f, fill=(255, 255, 255, 235), anchor="mm")
-    d.text((fw / 2, (y1 + fh) / 2), f"NO TEXTO NI LOGO ({fh - y1} px)", font=f, fill=(255, 255, 255, 235), anchor="mm")
-    d.text((fw / 2, y0 + 50), "ÁREA SEGURA", font=f, fill=(40, 220, 90, 255), anchor="mm")
+    d.rectangle([zl["izquierda"], zl["arriba"], fw - zl["derecha"], fh - zl["abajo"]], outline=(255, 210, 0, 255), width=5)
+    f = _fuente(30 if fh > 1500 else 26)
+    d.text((fw / 2, y0 / 2), "NINGÚN TEXTO", font=f, fill=(255, 255, 255, 235), anchor="mm")
+    d.text((fw / 2, (y1 + fh) / 2), "NINGÚN TEXTO", font=f, fill=(255, 255, 255, 235), anchor="mm")
+    d.text((fw / 2, y0 + 34), "TEXTOS Y SUBTÍTULOS (verde)", font=f, fill=(40, 220, 90, 255), anchor="mm")
+    d.text((fw / 2, zl["arriba"] + 34), "LOGO Y GANCHO (amarillo)", font=f, fill=(255, 210, 0, 255), anchor="mm")
     return im
 
 

@@ -20,10 +20,10 @@ correcciones de Deco Store (comando `aprender`) y puede editarse a mano.
 - El gancho es una incógnita que el video resuelve después; proponer 6 opciones.
 
 ## Área de seguridad (obligatoria, Gabriel 18/12/2026)
-- FB + IG (y WhatsApp), vertical 1080x1920: libres 290 px arriba, 350 abajo, 120 a la derecha y 60 a la izquierda.
-- Feed 4:5: libres 140 px arriba y abajo y 80 a los costados.
-- TikTok: versión aparte (formato `tiktok`): 490 px abajo y 150 a la derecha. Nunca achicar FB/IG por TikTok.
-- Texto, placas, subtítulos, precios y logo siempre adentro, también en la portada. La imagen no se tapa: el área solo limita textos y logo.
+- La imagen nunca se achica: el margen solo limita textos y logo. A Gabriel no le gustan márgenes grandes.
+- Vertical FB/IG/WhatsApp: textos y subtítulos con margen mínimo (150 arriba, 300 abajo, 100 derecha, 40 izquierda).
+- Logo y gancho/portada: entre 290 px de arriba y 290 de abajo (el feed recorta el Reel y cortaba el logo).
+- Feed 4:5: textos a 60 px; logo y gancho a 140 arriba/abajo y 80 a los costados. TikTok: versión aparte (490 abajo).
 
 ## Impronta de cadena (apéndice opcional, Gabriel 17/12/2026)
 - Usar solo cuando sume o Gabriel lo pida, uno o dos toques por pieza: hablar como cadena, mostrar escala, datos dados por hechos. Nunca a la defensiva ni nombrar plataformas/competidores. Detalle: docs/00-superprompt.md, "APÉNDICE: LA IMPRONTA DE CADENA".

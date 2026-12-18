@@ -65,7 +65,14 @@ def ancho_texto(texto: str, preset: dict) -> float:
 
 def zona_segura(formato: str = "reels") -> dict:
     z = plataformas().get("formatos", {}).get(formato, {}).get("zona_segura")
-    return z or {"arriba": 290, "abajo": 350, "izquierda": 60, "derecha": 120}  # área segura FB+IG
+    return z or {"arriba": 150, "abajo": 300, "izquierda": 40, "derecha": 100}  # margen mínimo FB+IG
+
+
+def zona_logo(formato: str = "reels") -> dict:
+    """Zona más protegida para el logo y el gancho (no se cortan en el feed ni en la grilla del perfil)."""
+    f = plataformas().get("formatos", {}).get(formato, {})
+    z, zl = zona_segura(formato), f.get("zona_logo_gancho") or {}
+    return {k: max(z[k], zl.get(k, 0)) for k in z}
 
 
 def dimensiones(formato: str = "reels") -> tuple[int, int]:

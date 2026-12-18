@@ -213,28 +213,25 @@ Como formato vertical principal utilizar 1080 × 1920 píxeles.
 
 ### Área de seguridad (obligatoria en todos los videos, portadas y placas — pedido de Gabriel, 18/12/2026)
 
-Me pasó que en el feed y en otros lugares se cortaba el logo o el texto de abajo. Por eso, de ahora en más, cada pieza se diseña con un **área de seguridad para Facebook e Instagram** (feed, grilla del perfil, Reels, Historias y también Estados de WhatsApp). **TikTok va como versión aparte**, con sus propios márgenes, para que ninguna publicación de Facebook o Instagram quede limitada por TikTok.
+Me pasó que en el feed se cortaba el logo o el texto de abajo, pero no quiero textos chiquitos ni amontonados en el medio. Por eso se usa **margen mínimo para los textos y una zona más protegida solo para el logo y el gancho**. Vale para todas las publicaciones de Facebook e Instagram (Reels, Historias, feed, grilla del perfil) y para los Estados de WhatsApp. **TikTok va como versión aparte.**
 
-El área segura solo marca dónde van los textos y el logo: **la imagen no se tapa ni se recorta**, sigue ocupando toda la pantalla.
+La imagen **nunca se achica ni se recorta**: sigue ocupando toda la pantalla. El área segura solo marca dónde pueden ir los textos y el logo.
 
-**Facebook + Instagram, vertical 1080 × 1920 (Reels, Historias, WhatsApp):** dejar libres
+**Vertical 1080 × 1920 (Reels, Historias, WhatsApp):**
 
-- **290 px arriba**: en el feed el vertical se ve recortado a 4:5 (se pierden 285 px arriba y abajo), en la grilla del perfil a 3:4 (240 px) y en Historias está la barra del usuario. Es lo que cortaba el logo.
-- **350 px abajo**: descripción, música y botones de Reels.
-- **120 px a la derecha**: columna de íconos (me gusta, comentar, compartir).
-- **60 px a la izquierda**: margen de respiro.
+- **Textos y subtítulos (margen mínimo, lo que tapa la app):** 150 px libres arriba (nombre de la cuenta), 300 abajo (descripción y música), 100 a la derecha (íconos) y 40 a la izquierda.
+- **Logo y gancho/portada (zona protegida):** entre los 290 px de arriba y los 290 de abajo. Cuando un Reel aparece en el feed, Facebook e Instagram lo muestran recortado (se pierden unos 285 px arriba y abajo), y en la grilla del perfil también. Eso era lo que cortaba el logo.
 
-**Feed 4:5 (1080 × 1350):** dejar libres 140 px arriba y abajo (por si Facebook lo muestra cuadrado) y 80 px a cada costado (grilla 3:4 del perfil de Instagram).
+**Feed 4:5 (1080 × 1350):** textos a 60 px de los bordes; logo y gancho a 140 px arriba y abajo y 80 a los costados.
 
-**TikTok (versión aparte, solo cuando se publique ahí):** 290 px arriba, **490 px abajo** (TikTok tapa casi 480 px con la descripción y los botones), 150 px a la derecha y 60 a la izquierda. Se renderiza con el formato `tiktok`: los subtítulos y placas suben solos.
+**TikTok (versión aparte, solo cuando se publique ahí):** abajo 490 px libres porque TikTok tapa más. Se renderiza con el formato `tiktok`: subtítulos y placas suben solos.
 
 Reglas:
 
-1. Todo lo que tenga que leerse va **adentro** del área segura: placas, gancho, subtítulos, precios, cuotas, teléfono, dirección y el **logo**. Afuera solo puede ir imagen de fondo.
-2. El logo nunca va pegado a una esquina ni al borde: va adentro del área segura, siempre en el mismo lugar.
-3. La portada (primer cuadro) también respeta el área segura, así se lee completa en el feed y en la grilla del perfil.
-4. Antes de entregar, el control de calidad superpone la plantilla (`assets/plantillas/area_segura_9x16.png`, `area_segura_4x5.png` y `area_segura_tiktok_9x16.png`) sobre la portada y un cuadro de cada placa para comprobar que nada quede afuera (`python -m studio area-segura <archivo>`).
-5. Los números viven en `config/plataformas.json`. Ni Meta ni TikTok publican márgenes oficiales para posteos orgánicos. Si alguna app cambia su interfaz, se ajustan ahí y aplican a todos los videos.
+1. Placas, subtítulos, precios, cuotas, teléfono y dirección van adentro del margen mínimo (verde en la plantilla).
+2. El logo y el gancho de la portada van adentro de la zona protegida (amarillo en la plantilla), siempre en el mismo lugar.
+3. Antes de entregar, se superpone la plantilla (`python -m studio area-segura <archivo>`) sobre la portada y un cuadro de cada placa.
+4. Los números viven en `config/plataformas.json` (`zona_segura` y `zona_logo_gancho`). Ni Meta ni TikTok publican márgenes oficiales para posteos orgánicos; si una app cambia, se ajustan ahí.
 
 No realizar recortes automáticos que eliminen textos, rostros, productos o elementos comerciales importantes.
 

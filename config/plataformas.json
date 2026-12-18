@@ -1,9 +1,18 @@
 {
-  "_nota": "ÁREA DE SEGURIDAD (pedido de Gabriel, 18/12/2026; elegida la opción 'FB+IG y TikTok aparte'). Todo texto, placa, subtítulo, precio y el logo van SIEMPRE adentro del área segura; afuera solo imagen de fondo (la imagen no se tapa ni se recorta, ocupa toda la pantalla). Facebook + Instagram, vertical 1080x1920 (reels, stories, whatsapp): libres 290 px arriba (el feed muestra el vertical recortado a 4:5 y pierde 285 px arriba y abajo; la grilla del perfil lo recorta a 3:4, 240 px; barra de usuario de Historias), 350 abajo (descripción y botones de Reels), 120 a la derecha (íconos) y 60 a la izquierda. TikTok va como versión APARTE (formato 'tiktok', solo cuando se publica ahí): 490 px abajo porque TikTok tapa ~480 px, 150 a la derecha. Así ninguna publicación de FB/IG queda limitada por TikTok. Feed 4:5 (1080x1350): 140 px arriba y abajo (vista cuadrada de Facebook) y 80 a los costados (grilla 3:4). Ni Meta ni TikTok publican márgenes oficiales para posteos orgánicos: son valores de guías de terceros y de los recortes de cada app. Plantillas: assets/plantillas/area_segura_*.png; chequeo: python -m studio area-segura <archivo>.",
+  "_nota": "ÁREA DE SEGURIDAD (Gabriel, 18/12/2026, opción 'margen mínimo con logo y gancho protegidos'). La imagen NUNCA se achica ni se recorta: el margen solo limita dónde van textos y logo. Dos niveles por formato: 'zona_segura' = margen MÍNIMO para subtítulos y textos comunes (lo que tapa la interfaz: en Reels el nombre arriba ~140 px, la descripción y música abajo ~300 px, íconos a la derecha). 'zona_logo_gancho' = el LOGO y el GANCHO/portada van más adentro porque el feed muestra el Reel recortado a 4:5 (corta 285 px arriba y abajo) y la grilla del perfil a 3:4 (240 px): eso era lo que cortaba el logo. Feed 4:5: textos a 60 px del borde; logo y gancho a 140 arriba/abajo (vista cuadrada de Facebook) y 80 a los costados (grilla 3:4). TikTok es versión APARTE (formato 'tiktok', solo si se publica ahí): abajo 490 porque TikTok tapa más. Ni Meta ni TikTok publican márgenes oficiales para posteos orgánicos. Plantillas: assets/plantillas/; chequeo: python -m studio area-segura <archivo>.",
   "area_segura": {
-    "fb_ig_vertical_9x16": {"arriba": 290, "abajo": 350, "izquierda": 60, "derecha": 120},
-    "tiktok_9x16": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150},
-    "feed_4x5": {"arriba": 140, "abajo": 140, "izquierda": 80, "derecha": 80}
+    "fb_ig_vertical_9x16": {
+      "textos": {"arriba": 150, "abajo": 300, "izquierda": 40, "derecha": 100},
+      "logo_gancho": {"arriba": 290, "abajo": 290, "izquierda": 60, "derecha": 60}
+    },
+    "feed_4x5": {
+      "textos": {"arriba": 60, "abajo": 60, "izquierda": 50, "derecha": 50},
+      "logo_gancho": {"arriba": 140, "abajo": 140, "izquierda": 80, "derecha": 80}
+    },
+    "tiktok_9x16": {
+      "textos": {"arriba": 150, "abajo": 490, "izquierda": 40, "derecha": 150},
+      "logo_gancho": {"arriba": 290, "abajo": 290, "izquierda": 60, "derecha": 60}
+    }
   },
   "formatos": {
     "reels": {
@@ -14,7 +23,8 @@
         "Facebook Reels"
       ],
       "duracion_max": 180,
-      "zona_segura": {"arriba": 290, "abajo": 350, "izquierda": 60, "derecha": 120}
+      "zona_segura": {"arriba": 150, "abajo": 300, "izquierda": 40, "derecha": 100},
+      "zona_logo_gancho": {"arriba": 290, "abajo": 290, "izquierda": 60, "derecha": 60}
     },
     "stories": {
       "ancho": 1080,
@@ -24,7 +34,8 @@
         "Facebook Stories"
       ],
       "duracion_max": 60,
-      "zona_segura": {"arriba": 290, "abajo": 350, "izquierda": 60, "derecha": 120}
+      "zona_segura": {"arriba": 150, "abajo": 300, "izquierda": 40, "derecha": 100},
+      "zona_logo_gancho": {"arriba": 290, "abajo": 290, "izquierda": 60, "derecha": 60}
     },
     "whatsapp": {
       "ancho": 1080,
@@ -33,7 +44,8 @@
         "Estados de WhatsApp"
       ],
       "duracion_max": 60,
-      "zona_segura": {"arriba": 290, "abajo": 350, "izquierda": 60, "derecha": 120}
+      "zona_segura": {"arriba": 150, "abajo": 300, "izquierda": 40, "derecha": 100},
+      "zona_logo_gancho": {"arriba": 290, "abajo": 290, "izquierda": 60, "derecha": 60}
     },
     "feed": {
       "ancho": 1080,
@@ -43,7 +55,8 @@
         "Facebook Feed"
       ],
       "duracion_max": 600,
-      "zona_segura": {"arriba": 140, "abajo": 140, "izquierda": 80, "derecha": 80}
+      "zona_segura": {"arriba": 60, "abajo": 60, "izquierda": 50, "derecha": 50},
+      "zona_logo_gancho": {"arriba": 140, "abajo": 140, "izquierda": 80, "derecha": 80}
     },
     "tiktok": {
       "ancho": 1080,
@@ -52,7 +65,8 @@
         "TikTok (versión aparte)"
       ],
       "duracion_max": 600,
-      "zona_segura": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150}
+      "zona_segura": {"arriba": 150, "abajo": 490, "izquierda": 40, "derecha": 150},
+      "zona_logo_gancho": {"arriba": 290, "abajo": 290, "izquierda": 60, "derecha": 60}
     }
   }
 }

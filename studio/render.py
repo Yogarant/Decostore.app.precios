@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import motion
 from .analyze import rostro_en
-from .subtitles import dimensiones, generar_ass, zona_segura
+from .subtitles import dimensiones, generar_ass, zona_logo, zona_segura
 from .util import ASSETS, FUENTES, RAIZ, W, H, Proyecto, ffmpeg_bin, leer_json, marca, probe, run
 
 FPS = 30
@@ -178,12 +178,12 @@ def render_final(pr: Proyecto, formato: str = "reels", plan: dict | None = None,
     # 4) placas animadas (precios, cuotas, CTA…). Si hay logo arriba, las placas empiezan debajo.
     _m, _lg = marca(), plan.get("logo", {"mostrar": True})
     _lp = RAIZ / _m["logo"] if _m.get("logo") else None
-    tope = zona_segura(formato)["arriba"] + 30
+    tope = zona_logo(formato)["arriba"] + 30  # placas/gancho: zona protegida (no se cortan en el feed)
     if _lg.get("mostrar", True) and _lp and _lp.is_file() and "arriba" in _lg.get("posicion", "arriba_izquierda"):
         from PIL import Image as _Img
         with _Img.open(_lp) as _im:
             _ancho = int(_lg.get("ancho", _m.get("logo_ancho", 220)))
-            tope = zona_segura(formato)["arriba"] + 10 + int(_im.height * _ancho / _im.width) + 24
+            tope = zona_logo(formato)["arriba"] + 10 + int(_im.height * _ancho / _im.width) + 24
     for i, pl in enumerate(plan.get("placas", [])):
         motion.validar_datos(pr, pl)
         zs = zona_segura(formato)
@@ -225,7 +225,7 @@ def render_final(pr: Proyecto, formato: str = "reels", plan: dict | None = None,
     m = marca()
     logo_path = RAIZ / m.get("logo", "") if m.get("logo") else None
     if lg.get("mostrar", True) and logo_path and logo_path.is_file():
-        z = zona_segura(formato)
+        z = zona_logo(formato)  # el logo siempre en la zona protegida
         ancho = int(lg.get("ancho", m.get("logo_ancho", 220)))
         entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur_master:.3f}", "-i", _rel(logo_path, pr.dir)]
         pos = lg.get("posicion", "arriba_izquierda")
