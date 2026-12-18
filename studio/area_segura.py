@@ -1,4 +1,4 @@
-"""Área de seguridad universal (Facebook, Instagram y TikTok) — pedido de Gabriel, 18/12/2026.
+"""Área de seguridad de Facebook + Instagram (TikTok como versión aparte) — pedido de Gabriel, 18/12/2026.
 
 - `plantillas()` dibuja las plantillas transparentes de assets/plantillas/ (para superponer y chequear a ojo).
 - `chequear(imagen_o_video, formato)` superpone la plantilla sobre una portada o un cuadro de video y
@@ -18,7 +18,7 @@ from .util import RAIZ, ffmpeg_bin
 
 PLANTILLAS = RAIZ / "assets" / "plantillas"
 FUENTE = RAIZ / "assets" / "fuentes" / "Inter-ExtraBold.otf"
-NOMBRES = {"reels": "area_segura_9x16.png", "feed": "area_segura_4x5.png"}
+NOMBRES = {"reels": "area_segura_9x16.png", "feed": "area_segura_4x5.png", "tiktok": "area_segura_tiktok_9x16.png"}
 
 
 def _fuente(tam: int):

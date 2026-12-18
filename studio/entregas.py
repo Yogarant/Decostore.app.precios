@@ -22,6 +22,7 @@ DESTINOS = {
     "stories": ["Instagram_Stories", "Facebook_Stories"],
     "feed": ["Instagram_Feed", "Facebook_Feed"],
     "whatsapp": ["WhatsApp_Estado"],
+    "tiktok": ["TikTok"],  # versión aparte, con el área segura de TikTok
 }
 
 

@@ -1,17 +1,58 @@
 {
-  "_nota": "ÁREA DE SEGURIDAD UNIVERSAL (pedido de Gabriel, 18/12/2026): un solo margen por formato que sirve a la vez para Facebook, Instagram y TikTok, en cualquier lugar donde se vea el video (Reels, Historias, TikTok, Estados, feed y grilla del perfil). Todo texto, placa, subtítulo, precio y el logo van SIEMPRE adentro del área segura. Afuera solo puede ir imagen de fondo. Cómo se calculó (vertical 1080x1920): arriba 290 px = el feed muestra el vertical recortado a 4:5 (se pierden 285 px arriba y abajo) y la grilla del perfil a 3:4 (240 px), más la barra de usuario de Historias; abajo 490 px = TikTok tapa ~480 px con descripción, música y botones (es la red más exigente); derecha 150 px = columna de íconos (me gusta, comentar, compartir) de Reels y TikTok; izquierda 60 px de margen. Feed 4:5 (1080x1350): 140 px arriba y abajo por si Facebook lo muestra cuadrado (1:1) y 80 px a los costados por la grilla 3:4 del perfil. Ni Meta ni TikTok publican márgenes oficiales para posteos orgánicos: son valores conservadores tomados de guías de terceros y de los recortes de cada app. Plantillas para chequear a ojo: assets/plantillas/area_segura_9x16.png y area_segura_4x5.png.",
-  "area_segura_universal": {
-    "vertical_9x16": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150},
-    "feed_4x5":      {"arriba": 140, "abajo": 140, "izquierda": 80, "derecha": 80}
+  "_nota": "ÁREA DE SEGURIDAD (pedido de Gabriel, 18/12/2026; elegida la opción 'FB+IG y TikTok aparte'). Todo texto, placa, subtítulo, precio y el logo van SIEMPRE adentro del área segura; afuera solo imagen de fondo (la imagen no se tapa ni se recorta, ocupa toda la pantalla). Facebook + Instagram, vertical 1080x1920 (reels, stories, whatsapp): libres 290 px arriba (el feed muestra el vertical recortado a 4:5 y pierde 285 px arriba y abajo; la grilla del perfil lo recorta a 3:4, 240 px; barra de usuario de Historias), 350 abajo (descripción y botones de Reels), 120 a la derecha (íconos) y 60 a la izquierda. TikTok va como versión APARTE (formato 'tiktok', solo cuando se publica ahí): 490 px abajo porque TikTok tapa ~480 px, 150 a la derecha. Así ninguna publicación de FB/IG queda limitada por TikTok. Feed 4:5 (1080x1350): 140 px arriba y abajo (vista cuadrada de Facebook) y 80 a los costados (grilla 3:4). Ni Meta ni TikTok publican márgenes oficiales para posteos orgánicos: son valores de guías de terceros y de los recortes de cada app. Plantillas: assets/plantillas/area_segura_*.png; chequeo: python -m studio area-segura <archivo>.",
+  "area_segura": {
+    "fb_ig_vertical_9x16": {"arriba": 290, "abajo": 350, "izquierda": 60, "derecha": 120},
+    "tiktok_9x16": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150},
+    "feed_4x5": {"arriba": 140, "abajo": 140, "izquierda": 80, "derecha": 80}
   },
   "formatos": {
-    "reels":   {"ancho": 1080, "alto": 1920, "usos": ["Instagram Reels", "Facebook Reels", "TikTok"], "duracion_max": 180,
-                "zona_segura": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150}},
-    "stories": {"ancho": 1080, "alto": 1920, "usos": ["Instagram Stories", "Facebook Stories"], "duracion_max": 60,
-                "zona_segura": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150}},
-    "whatsapp":{"ancho": 1080, "alto": 1920, "usos": ["Estados de WhatsApp"], "duracion_max": 60,
-                "zona_segura": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150}},
-    "feed":    {"ancho": 1080, "alto": 1350, "usos": ["Instagram Feed", "Facebook Feed"], "duracion_max": 600,
-                "zona_segura": {"arriba": 140, "abajo": 140, "izquierda": 80, "derecha": 80}}
+    "reels": {
+      "ancho": 1080,
+      "alto": 1920,
+      "usos": [
+        "Instagram Reels",
+        "Facebook Reels"
+      ],
+      "duracion_max": 180,
+      "zona_segura": {"arriba": 290, "abajo": 350, "izquierda": 60, "derecha": 120}
+    },
+    "stories": {
+      "ancho": 1080,
+      "alto": 1920,
+      "usos": [
+        "Instagram Stories",
+        "Facebook Stories"
+      ],
+      "duracion_max": 60,
+      "zona_segura": {"arriba": 290, "abajo": 350, "izquierda": 60, "derecha": 120}
+    },
+    "whatsapp": {
+      "ancho": 1080,
+      "alto": 1920,
+      "usos": [
+        "Estados de WhatsApp"
+      ],
+      "duracion_max": 60,
+      "zona_segura": {"arriba": 290, "abajo": 350, "izquierda": 60, "derecha": 120}
+    },
+    "feed": {
+      "ancho": 1080,
+      "alto": 1350,
+      "usos": [
+        "Instagram Feed",
+        "Facebook Feed"
+      ],
+      "duracion_max": 600,
+      "zona_segura": {"arriba": 140, "abajo": 140, "izquierda": 80, "derecha": 80}
+    },
+    "tiktok": {
+      "ancho": 1080,
+      "alto": 1920,
+      "usos": [
+        "TikTok (versión aparte)"
+      ],
+      "duracion_max": 600,
+      "zona_segura": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150}
+    }
   }
 }

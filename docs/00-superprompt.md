@@ -211,28 +211,30 @@ El sistema debe poder generar versiones adaptadas a:
 
 Como formato vertical principal utilizar 1080 × 1920 píxeles.
 
-### Área de seguridad universal (obligatoria en todos los videos, portadas y placas — pedido de Gabriel, 18/12/2026)
+### Área de seguridad (obligatoria en todos los videos, portadas y placas — pedido de Gabriel, 18/12/2026)
 
-Me pasó que en el feed y en otros lugares se cortaba el logo o el texto de abajo. Por eso, de ahora en más, cada pieza se diseña con **una sola área de seguridad que sirve a la vez para Facebook, Instagram y TikTok**, en cualquier lugar donde se vea (Reels, Historias, TikTok, Estados de WhatsApp, feed y grilla del perfil).
+Me pasó que en el feed y en otros lugares se cortaba el logo o el texto de abajo. Por eso, de ahora en más, cada pieza se diseña con un **área de seguridad para Facebook e Instagram** (feed, grilla del perfil, Reels, Historias y también Estados de WhatsApp). **TikTok va como versión aparte**, con sus propios márgenes, para que ninguna publicación de Facebook o Instagram quede limitada por TikTok.
 
-**Vertical 1080 × 1920 (Reels, Historias, TikTok, WhatsApp):** dejar libres
+El área segura solo marca dónde van los textos y el logo: **la imagen no se tapa ni se recorta**, sigue ocupando toda la pantalla.
 
-- **290 px arriba**: en el feed el vertical se ve recortado a 4:5 (se pierden 285 px arriba y abajo), en la grilla del perfil a 3:4 (240 px) y en Historias está la barra del usuario.
-- **490 px abajo**: TikTok tapa casi 480 px con la descripción, la música y los botones (es la red más exigente; si entra en TikTok, entra en todas).
-- **150 px a la derecha**: columna de íconos (me gusta, comentar, compartir).
+**Facebook + Instagram, vertical 1080 × 1920 (Reels, Historias, WhatsApp):** dejar libres
+
+- **290 px arriba**: en el feed el vertical se ve recortado a 4:5 (se pierden 285 px arriba y abajo), en la grilla del perfil a 3:4 (240 px) y en Historias está la barra del usuario. Es lo que cortaba el logo.
+- **350 px abajo**: descripción, música y botones de Reels.
+- **120 px a la derecha**: columna de íconos (me gusta, comentar, compartir).
 - **60 px a la izquierda**: margen de respiro.
 
-Queda un rectángulo seguro de 870 × 1140 px (de x 60 a 930, de y 290 a 1430).
-
 **Feed 4:5 (1080 × 1350):** dejar libres 140 px arriba y abajo (por si Facebook lo muestra cuadrado) y 80 px a cada costado (grilla 3:4 del perfil de Instagram).
+
+**TikTok (versión aparte, solo cuando se publique ahí):** 290 px arriba, **490 px abajo** (TikTok tapa casi 480 px con la descripción y los botones), 150 px a la derecha y 60 a la izquierda. Se renderiza con el formato `tiktok`: los subtítulos y placas suben solos.
 
 Reglas:
 
 1. Todo lo que tenga que leerse va **adentro** del área segura: placas, gancho, subtítulos, precios, cuotas, teléfono, dirección y el **logo**. Afuera solo puede ir imagen de fondo.
 2. El logo nunca va pegado a una esquina ni al borde: va adentro del área segura, siempre en el mismo lugar.
-3. La portada (primer cuadro) también respeta el área segura, así se lee completa en el feed, en la grilla del perfil y en TikTok.
-4. Antes de entregar, el control de calidad superpone la plantilla (`assets/plantillas/area_segura_9x16.png` y `area_segura_4x5.png`) sobre la portada y un cuadro de cada placa para comprobar que nada quede afuera.
-5. Los números viven en `config/plataformas.json` (`area_segura_universal`). Ni Meta ni TikTok publican márgenes oficiales para posteos orgánicos: son valores conservadores. Si alguna app cambia su interfaz, se ajustan ahí y aplican a todos los videos.
+3. La portada (primer cuadro) también respeta el área segura, así se lee completa en el feed y en la grilla del perfil.
+4. Antes de entregar, el control de calidad superpone la plantilla (`assets/plantillas/area_segura_9x16.png`, `area_segura_4x5.png` y `area_segura_tiktok_9x16.png`) sobre la portada y un cuadro de cada placa para comprobar que nada quede afuera (`python -m studio area-segura <archivo>`).
+5. Los números viven en `config/plataformas.json`. Ni Meta ni TikTok publican márgenes oficiales para posteos orgánicos. Si alguna app cambia su interfaz, se ajustan ahí y aplican a todos los videos.
 
 No realizar recortes automáticos que eliminen textos, rostros, productos o elementos comerciales importantes.
 
@@ -292,7 +294,7 @@ No quiero tener que escribir código ni repetir un superprompt extenso cada vez 
 
 ## 11. Control de calidad obligatorio
 
-Antes de entregar cada archivo, un proceso de revisión debe verificar: ortografía, sincronización de subtítulos, fidelidad al discurso original, logo correcto, precios y promociones proporcionados por mí, calidad de audio, resolución, relación de aspecto, área de seguridad universal (sección 7: nada de texto ni logo afuera, tampoco en la portada), duración, ausencia de marcas de agua no deseadas, ausencia de errores de renderizado, coherencia visual.
+Antes de entregar cada archivo, un proceso de revisión debe verificar: ortografía, sincronización de subtítulos, fidelidad al discurso original, logo correcto, precios y promociones proporcionados por mí, calidad de audio, resolución, relación de aspecto, área de seguridad (sección 7: nada de texto ni logo afuera, tampoco en la portada), duración, ausencia de marcas de agua no deseadas, ausencia de errores de renderizado, coherencia visual.
 
 Nunca inventar precios, características comerciales ni condiciones de financiación.
 
