@@ -1,13 +1,17 @@
 {
-  "_nota": "Reglas editoriales de partida de Deco Store (editables). Meta no publica márgenes oficiales en píxeles para Reels: estos valores son conservadores y coinciden con las guías de terceros más usadas (250-270 px arriba, 340-420 px abajo, ~120-140 px a la derecha). Verificar siempre en la vista previa de la app antes de publicar.",
+  "_nota": "ÁREA DE SEGURIDAD UNIVERSAL (pedido de Gabriel, 18/12/2026): un solo margen por formato que sirve a la vez para Facebook, Instagram y TikTok, en cualquier lugar donde se vea el video (Reels, Historias, TikTok, Estados, feed y grilla del perfil). Todo texto, placa, subtítulo, precio y el logo van SIEMPRE adentro del área segura. Afuera solo puede ir imagen de fondo. Cómo se calculó (vertical 1080x1920): arriba 290 px = el feed muestra el vertical recortado a 4:5 (se pierden 285 px arriba y abajo) y la grilla del perfil a 3:4 (240 px), más la barra de usuario de Historias; abajo 490 px = TikTok tapa ~480 px con descripción, música y botones (es la red más exigente); derecha 150 px = columna de íconos (me gusta, comentar, compartir) de Reels y TikTok; izquierda 60 px de margen. Feed 4:5 (1080x1350): 140 px arriba y abajo por si Facebook lo muestra cuadrado (1:1) y 80 px a los costados por la grilla 3:4 del perfil. Ni Meta ni TikTok publican márgenes oficiales para posteos orgánicos: son valores conservadores tomados de guías de terceros y de los recortes de cada app. Plantillas para chequear a ojo: assets/plantillas/area_segura_9x16.png y area_segura_4x5.png.",
+  "area_segura_universal": {
+    "vertical_9x16": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150},
+    "feed_4x5":      {"arriba": 140, "abajo": 140, "izquierda": 80, "derecha": 80}
+  },
   "formatos": {
-    "reels":   {"ancho": 1080, "alto": 1920, "usos": ["Instagram Reels", "Facebook Reels"], "duracion_max": 180,
-                "zona_segura": {"arriba": 250, "abajo": 350, "izquierda": 60, "derecha": 140}},
+    "reels":   {"ancho": 1080, "alto": 1920, "usos": ["Instagram Reels", "Facebook Reels", "TikTok"], "duracion_max": 180,
+                "zona_segura": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150}},
     "stories": {"ancho": 1080, "alto": 1920, "usos": ["Instagram Stories", "Facebook Stories"], "duracion_max": 60,
-                "zona_segura": {"arriba": 250, "abajo": 250, "izquierda": 60, "derecha": 60}},
+                "zona_segura": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150}},
     "whatsapp":{"ancho": 1080, "alto": 1920, "usos": ["Estados de WhatsApp"], "duracion_max": 60,
-                "zona_segura": {"arriba": 200, "abajo": 250, "izquierda": 60, "derecha": 60}},
+                "zona_segura": {"arriba": 290, "abajo": 490, "izquierda": 60, "derecha": 150}},
     "feed":    {"ancho": 1080, "alto": 1350, "usos": ["Instagram Feed", "Facebook Feed"], "duracion_max": 600,
-                "zona_segura": {"arriba": 80, "abajo": 120, "izquierda": 60, "derecha": 60}}
+                "zona_segura": {"arriba": 140, "abajo": 140, "izquierda": 80, "derecha": 80}}
   }
 }

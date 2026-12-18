@@ -67,7 +67,7 @@ Si el usuario prefiere hacer clic en vez de chatear, recordale la interfaz: "Abr
 - **Logo**: solo el oficial registrado (`python -m studio.registrar_logo <archivo>`). Nunca generarlo.
 - No cambiar rostros ni usar imágenes generadas por IA salvo pedido explícito.
 - Nada de efectos sin función: cada placa lleva `"funcion"`.
-- Respetar zonas seguras de `config/plataformas.json`.
+- Respetar el **área de seguridad universal** (`config/plataformas.json`, superprompt sección 7): en vertical, nada de texto, placas, subtítulos ni logo en los 290 px de arriba, 490 de abajo, 150 de la derecha y 60 de la izquierda; en feed 4:5, 140 arriba/abajo y 80 a los costados. Vale también para la portada y para todo lo que se superponga a mano con ffmpeg/Pillow fuera del motor. Chequear con `assets/plantillas/area_segura_*.png` antes de entregar.
 - No gastar dinero ni contratar servicios sin autorización.
 
 ## Aprendizaje
