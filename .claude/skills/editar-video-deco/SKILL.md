@@ -67,7 +67,7 @@ Si el usuario prefiere hacer clic en vez de chatear, recordale la interfaz: "Abr
 - **Logo**: solo el oficial registrado (`python -m studio.registrar_logo <archivo>`). Nunca generarlo.
 - No cambiar rostros ni usar imágenes generadas por IA salvo pedido explícito.
 - Nada de efectos sin función: cada placa lleva `"funcion"`.
-- Respetar zonas seguras de `config/plataformas.json`.
+- Respetar el **área de seguridad** (`config/plataformas.json`, superprompt sección 7): en vertical FB/IG/WhatsApp, nada de texto, placas, subtítulos ni logo en los 290 px de arriba, 350 de abajo, 120 de la derecha y 60 de la izquierda; feed 4:5: 140 arriba/abajo y 80 a los costados. TikTok es una versión aparte (`--formatos tiktok`: 490 abajo, 150 derecha). Vale también para la portada y para lo que se superponga a mano con ffmpeg/Pillow fuera del motor. Chequear con `python -m studio area-segura <archivo>` antes de entregar.
 - No gastar dinero ni contratar servicios sin autorización.
 
 ## Aprendizaje

@@ -65,7 +65,7 @@ def ancho_texto(texto: str, preset: dict) -> float:
 
 def zona_segura(formato: str = "reels") -> dict:
     z = plataformas().get("formatos", {}).get(formato, {}).get("zona_segura")
-    return z or {"arriba": 250, "abajo": 350, "izquierda": 60, "derecha": 140}
+    return z or {"arriba": 290, "abajo": 350, "izquierda": 60, "derecha": 120}  # área segura FB+IG
 
 
 def dimensiones(formato: str = "reels") -> tuple[int, int]:

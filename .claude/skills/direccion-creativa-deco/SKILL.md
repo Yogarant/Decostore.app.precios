@@ -45,4 +45,9 @@ Completá en cada escena: `objetivo`, `transicion`, `animaciones`, `texto_pantal
 Placas encima de la cara, más de una placa a la vez, textos de más de 7 palabras, efectos sin
 función, estética genérica de IA, cualquier dato no confirmado.
 
+Área de seguridad (Gabriel, 18/12/2026): toda placa, gancho, portada y el logo se diseñan adentro del
+área segura de `config/plataformas.json` (vertical FB/IG: 290 px libres arriba, 350 abajo, 120 a la derecha,
+60 a la izquierda; feed 4:5: 140 arriba/abajo, 80 a los costados). TikTok va como versión aparte (490 abajo).
+Ver superprompt, sección 7.
+
 Después: `python -m studio storyboard <proyecto>` y mostrar el storyboard.

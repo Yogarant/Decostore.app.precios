@@ -13,7 +13,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import analyze, covers, cuts, entregas, memory, metricas, qc, render, storyboard, transcribe
+from . import analyze, area_segura, covers, cuts, entregas, memory, metricas, qc, render, storyboard, transcribe
 from .util import PROYECTOS, Proyecto, estilo, leer_json
 
 PALABRAS_ESTILO = {
@@ -130,6 +130,14 @@ def cmd_qc(a):
     pr = _pr(a.proyecto); r = qc.verificar(pr, Path(a.video), a.formato); print(r["informe"].read_text(encoding="utf-8"))
 
 
+def cmd_area_segura(a):
+    if not a.archivo:
+        for p in area_segura.plantillas():
+            print(p)
+        return
+    print(area_segura.chequear(Path(a.archivo), a.formato, a.segundo))
+
+
 def cmd_elegir(a):
     pr = _pr(a.proyecto); p = memory.elegir(pr, a.tipo, a.valor, a.motivo or "")
     print(json.dumps(p["global"], ensure_ascii=False))
@@ -178,8 +186,11 @@ def main(argv=None):
     p = sp.add_parser("portadas", help="6 alternativas de portada"); p.add_argument("proyecto"); p.add_argument("--titulos"); p.set_defaults(f=cmd_portadas)
     p = sp.add_parser("storyboard"); p.add_argument("proyecto"); p.add_argument("--regenerar", action="store_true"); p.set_defaults(f=cmd_storyboard)
     p = sp.add_parser("render", help="render final + control de calidad + entrega por red social"); p.add_argument("proyecto")
-    p.add_argument("--formatos", help="reels,stories,feed,whatsapp o 'todos'"); p.set_defaults(f=cmd_render)
+    p.add_argument("--formatos", help="reels,stories,feed,whatsapp,tiktok o 'todos' (todos = FB/IG/WhatsApp, sin TikTok)"); p.set_defaults(f=cmd_render)
     p = sp.add_parser("qc"); p.add_argument("proyecto"); p.add_argument("video"); p.add_argument("--formato", default="reels"); p.set_defaults(f=cmd_qc)
+    p = sp.add_parser("area-segura", help="plantillas del área segura (FB+IG, feed y TikTok) o chequeo de una portada/cuadro")
+    p.add_argument("archivo", nargs="?"); p.add_argument("--formato", default="reels"); p.add_argument("--segundo", type=float, default=0.0)
+    p.set_defaults(f=cmd_area_segura)
     p = sp.add_parser("elegir", help="registrar una elección (memoria editorial)"); p.add_argument("proyecto")
     p.add_argument("tipo"); p.add_argument("valor"); p.add_argument("--motivo"); p.set_defaults(f=cmd_elegir)
     p = sp.add_parser("aprender", help="agregar una regla al manual editorial"); p.add_argument("regla")
